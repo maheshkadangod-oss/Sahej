@@ -4,7 +4,7 @@ import { usePersistedState } from './usePersistedState';
 import { useToast } from './useToast';
 import { t } from '../strings';
 import { getGeminiResponse, hasApiKey } from '../services/gemini';
-import { detectCrisis, CRISIS_RESPONSE, WATCHFUL_RESPONSE, logCrisisEvent } from '../services/crisisDetection';
+import { detectCrisis, readAshaReply, CRISIS_RESPONSE, WATCHFUL_RESPONSE, logCrisisEvent } from '../services/crisisDetection';
 import { sanitizeAddress, resolveAddress } from '../utils/sanitizeName';
 import {
   isNotificationEnabled, requestNotificationPermission,
@@ -466,7 +466,9 @@ export function useAppData() {
       const apiHistory = [...chatHistory.map(({ role, parts }) => ({ role, parts })), { role: 'user' as const, parts: [{ text: inputMessage }] }];
       const response = await getGeminiResponse(inputMessage, apiHistory);
       if (response) {
-        setChatHistory(prev => [...prev, { role: 'model', parts: [{ text: response }], timestamp: Date.now() }]);
+        const { text, needsHelp } = readAshaReply(response);
+        if (needsHelp) setCrisisSurfaceShown(true);
+        setChatHistory(prev => [...prev, { role: 'model', parts: [{ text }], timestamp: Date.now() }]);
         setFallbackModeShown(false); // clear if a real response came through
       } else {
         // Graceful offline fallback
@@ -514,11 +516,13 @@ export function useAppData() {
           try {
             const response = await getGeminiResponse(msg.parts[0].text, apiHistory);
             if (response) {
+              const { text, needsHelp } = readAshaReply(response);
+              if (needsHelp) setCrisisSurfaceShown(true);
               setChatHistory(prev => {
                 const cleared = prev.map(m =>
                   m.timestamp === msg.timestamp && m.role === 'user' ? { ...m, pending: false } : m,
                 );
-                return [...cleared, { role: 'model', parts: [{ text: response }], timestamp: Date.now() }];
+                return [...cleared, { role: 'model', parts: [{ text }], timestamp: Date.now() }];
               });
             }
           } catch (err) {

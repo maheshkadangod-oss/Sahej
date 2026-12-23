@@ -166,6 +166,16 @@ If it gets harder, the button above has people you can call.
 
 What has been the hardest part today?`;
 
+/**
+ * Asha starts a reply with [[HELP]] when she spots a crisis the phrase list missed.
+ * Returns the reply without the marker, and whether to show the helplines alert.
+ */
+export function readAshaReply(reply: string): { text: string; needsHelp: boolean } {
+  const text = reply.replace(/[*_`]*\[{1,2}\s*HELP\s*\]{1,2}[*_`]*/gi, '').trim();
+  const needsHelp = text !== reply.trim();
+  return { text: text || (needsHelp ? CRISIS_RESPONSE : ''), needsHelp };
+}
+
 // Fire-and-forget anonymous log of crisis event (for founders to see aggregate frequency).
 // No user content, no identifiers — just a timestamped count.
 export async function logCrisisEvent(severity: 'crisis' | 'watchful'): Promise<void> {
