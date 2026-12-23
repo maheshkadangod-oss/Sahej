@@ -20,7 +20,9 @@ export function getRedis(): Redis | null {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return null;
-  redis = new Redis({ url, token });
+  // The client's default is 5 slow retries, which held every request for about 4 seconds when
+  // the database was down. Two quick ones, then callers use their fallback.
+  redis = new Redis({ url, token, retry: { retries: 2, backoff: () => 100 } });
   return redis;
 }
 

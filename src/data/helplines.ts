@@ -13,6 +13,11 @@ export interface CountryHelplines {
   helplines: Helpline[];
 }
 
+/** Phone link for a displayed number. "800-HOPE (4673)" must dial 8004673, not the letters too. */
+export function telHref(number: string): string {
+  return `tel:${number.replace(/[^\d+]/g, '')}`;
+}
+
 export const helplineData: CountryHelplines[] = [
   {
     country: "India",

@@ -3,7 +3,7 @@ import { Shield, Phone, ExternalLink, ChevronDown, ChevronUp, Heart, AlertTriang
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/cn';
 import { t } from '../strings';
-import { helplineData } from '../data/helplines';
+import { helplineData, telHref } from '../data/helplines';
 import { milestones, parentingTips, resourceLinks } from '../data/resources';
 import { partnerSections } from '../data/partnerContent';
 import { redFlags, redFlagsIntro, emergencyRefLines } from '../data/redFlags';
@@ -95,7 +95,7 @@ export default React.memo(function HelpTab({
                           <div className="flex gap-2 mt-2">
                             {h.type !== 'text' && (
                               <a
-                                href={`tel:${h.number.replace(/\s/g, '')}`}
+                                href={telHref(h.number)}
                                 className="flex items-center gap-1.5 px-3 py-2 bg-brand-sage/10 text-brand-sage rounded-full text-xs font-medium min-h-[36px] press-effect"
                               >
                                 <Phone className="w-3 h-3" />
