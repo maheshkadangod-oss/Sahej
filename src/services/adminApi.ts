@@ -36,18 +36,39 @@ export async function registerUser(
   }
 }
 
-// Erasure request — removes the server-side registration record for this email.
-export async function deleteAccount(email: string): Promise<boolean> {
+// Links she has shared from this device, remembered so "Delete my data" can switch them off.
+const SHARE_TOKENS_KEY = 'sahej_share_tokens';
+function readShareTokens(): string[] {
   try {
-    const resp = await fetch('/api/register', {
+    const v = JSON.parse(localStorage.getItem(SHARE_TOKENS_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+async function post(path: string, body: unknown): Promise<boolean> {
+  try {
+    const resp = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete', email }),
+      body: JSON.stringify(body),
     });
     return resp.ok;
   } catch {
     return false;
   }
+}
+
+// Erasure request: sign-up record, feedback sent with this email, this device's visitor id,
+// and every share link made on this device. True only if the server confirmed all of it.
+export async function deleteServerData(email: string): Promise<boolean> {
+  const deviceId = localStorage.getItem('sahej_device_id') || undefined;
+  const results = await Promise.all([
+    post('/api/register', { action: 'delete', email, deviceId }),
+    ...readShareTokens().map(token => post('/api/share', { action: 'delete', token })),
+  ]);
+  return results.every(Boolean);
 }
 
 // Feedback
@@ -128,6 +149,9 @@ export async function createShareLink(
     if (!resp.ok) return null;
     const data = await resp.json();
     if (!data.token) return null;
+    try {
+      localStorage.setItem(SHARE_TOKENS_KEY, JSON.stringify([data.token, ...readShareTokens()].slice(0, 50)));
+    } catch { /* storage full: the link still works and still expires in 30 days */ }
     return `${window.location.origin}/share/${data.token}`;
   } catch {
     return null;

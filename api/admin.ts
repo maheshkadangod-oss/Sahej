@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { timingSafeEqual } from 'node:crypto';
-import { getRedis, cors, rateLimit, verifyAdmin, ADMIN_EMAILS } from './_shared.js';
+import { getRedis, cors, rateLimit, adminConfigured, isAdminEmail } from './_shared.js';
 
 /** Constant-time string comparison — prevents timing attacks on the admin password. */
 function safeEqual(a: string, b: string): boolean {
@@ -24,15 +24,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const ip = (req.headers['x-real-ip'] as string) || 'unknown';
     if (!(await rateLimit(redis, ip, 'admin-login', 5))) return res.status(429).json({ error: 'Too many attempts' });
 
-    // Admin password must be configured server-side. If missing, refuse to issue tokens
+    // Admin password and ADMIN_EMAILS must both be configured server-side. If either is missing, refuse to issue tokens
     // — locking admin out is safer than the previous email-only flow.
     const adminPw = process.env.ADMIN_PASSWORD;
-    if (!adminPw) return res.status(503).json({ error: 'Admin login is not configured.' });
+    if (!adminPw || !adminConfigured()) return res.status(503).json({ error: 'Admin login is not configured.' });
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const email = String(body?.email || '').toLowerCase().trim();
     const password = String(body?.password || '');
-    const emailOk = email && ADMIN_EMAILS.includes(email);
+    const emailOk = isAdminEmail(email);
     const pwOk = safeEqual(password, adminPw);
     // Single error for either failure so an attacker can't learn which is wrong.
     if (!emailOk || !pwOk) return res.status(403).json({ error: 'Not authorized' });
@@ -62,7 +62,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       adminEmail = memoryTokens.get(token) || null;
     }
 
-    if (!adminEmail || !ADMIN_EMAILS.includes(adminEmail)) {
+    if (!isAdminEmail(adminEmail)) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
 

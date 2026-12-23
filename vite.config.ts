@@ -62,15 +62,10 @@ export default defineConfig({
             handler: 'NetworkOnly',
           },
           {
-            // Admin analytics — network first but fall back to cache so the dashboard loads
-            // offline with stale data rather than a blank screen.
+            // Admin dashboard — never cache. It lists names and emails, which must not be left
+            // behind on a device after signing out.
             urlPattern: /\/api\/admin/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'admin-api',
-              networkTimeoutSeconds: 5,
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 },
-            },
+            handler: 'NetworkOnly',
           },
         ],
       },

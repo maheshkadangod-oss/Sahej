@@ -8,7 +8,10 @@ import App from './App.tsx';
 import './index.css';
 
 // Privacy-friendly analytics (no cookies, no personal data)
-inject();
+inject({
+  // A share link's address is the key to someone's mood summary. Never send it to analytics.
+  beforeSend: (event) => ({ ...event, url: event.url.replace(/\/share\/[^/?#]+/, '/share/[private]') }),
+});
 
 // Count this visit (once/day/device, random id, no PII) for the admin analytics view.
 trackVisit();
@@ -25,6 +28,8 @@ registerSW({ immediate: true });
 // as dead storage for returning users. Remove it explicitly. No-op for new users / once cleared.
 if ('caches' in window) {
   caches.delete('sakthi-v1').catch(() => { /* ignore — best-effort cleanup */ });
+  // Earlier builds kept a day-old copy of the admin dashboard (names, emails) on the device.
+  caches.delete('admin-api').catch(() => { /* ignore */ });
 }
 
 // A quiet hello for the curious — discoverable, never in the way.

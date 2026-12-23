@@ -638,15 +638,21 @@ export function useAppData() {
   }, [setMoods, setMemories, setGratitudeEntries, setSleepLog, setChatHistory, setBabysLast, setKegelLog, setWaterLog, setJournalEntries, setBabyMilestones, showToast]);
 
   const handleResetApp = useCallback(() => {
-    // Wipe every Sahej key by prefix — a fixed list silently misses newer features
-    // (baby feeding/weight/vaccine logs were absent from the old list).
-    const toRemove: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('sahej_')) toRemove.push(k);
-    }
-    toRemove.forEach(k => localStorage.removeItem(k));
-    window.location.reload();
+    // Ask the server to stop sending reminders first: the wipe below removes the id it needs.
+    // Give up after 4 seconds so a bad connection can never block the reset itself.
+    const unsync = import('../services/push').then(m => m.unsyncPush()).catch(() => false);
+    const timeout = new Promise(resolve => setTimeout(resolve, 4000));
+    void Promise.race([unsync, timeout]).then(() => {
+      // Wipe every Sahej key by prefix — a fixed list silently misses newer features
+      // (baby feeding/weight/vaccine logs were absent from the old list).
+      const toRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('sahej_')) toRemove.push(k);
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+      window.location.reload();
+    });
   }, []);
 
   return {

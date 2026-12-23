@@ -13,7 +13,7 @@ import { useCompanion } from './hooks/useCompanion';
 import { useBabyCare } from './hooks/useBabyCare';
 import { useFeeding } from './hooks/useFeeding';
 import { t } from './strings';
-import { createShareLink, deleteAccount } from './services/adminApi';
+import { createShareLink, deleteServerData } from './services/adminApi';
 import { notifyOverdueVaccines } from './services/notifications';
 import { syncPushReminders, unsyncPush, isPushConfigured } from './services/push';
 import { format } from 'date-fns';
@@ -172,7 +172,13 @@ function MainApp() {
     setActiveTab('chat');
   }, [data.setInputMessage]);
 
-  // Full erasure: server registration record + push subscription + everything on-device.
+  // Every "see helplines" button must land on the numbers, whichever Help section was open last.
+  const openHelplines = useCallback(() => {
+    data.setResourceSubTab('helplines');
+    setActiveTab('help');
+  }, [data.setResourceSubTab]);
+
+  // Full erasure: server records + push subscription + share links + everything on-device.
   const handleDeleteMyData = useCallback(async () => {
     let email = data.userProfile?.email || '';
     if (!email) {
@@ -183,8 +189,12 @@ function MainApp() {
       email = entered.trim();
     }
     data.showToast('Deleting your data…');
-    if (email) await deleteAccount(email);     // best-effort — server record
-    await unsyncPush().catch(() => {});        // best-effort — push subscription
+    const [recordsGone, pushGone] = await Promise.all([deleteServerData(email), unsyncPush()]);
+    // Never say it is all gone when it is not. Clearing the device also clears the email and
+    // link ids needed to try again, so let her choose.
+    if (!(recordsGone && pushGone) && !window.confirm(
+      "We couldn't reach our servers, so some of your data may still be there. Nothing on this device has been erased yet.\n\nTap Cancel to keep things as they are and try again when you're online. Tap OK to erase this device only.",
+    )) return;
     data.handleResetApp();                     // wipes device + reloads
   }, [data.userProfile?.email, data.showToast, data.handleResetApp]);
 
@@ -332,6 +342,7 @@ function MainApp() {
                 companion={companion}
                 startResetActivity={resetActivity.startResetActivity}
                 setActiveTab={setActiveTab}
+                onViewHelplines={openHelplines}
                 onTalkToAsha={onTalkToAsha}
                 isBreathing={breathing.isBreathing}
                 setIsBreathing={breathing.setIsBreathing}
@@ -391,7 +402,7 @@ function MainApp() {
                   setCrisisSurfaceShown={data.setCrisisSurfaceShown}
                   fallbackModeShown={data.fallbackModeShown}
                   setFallbackModeShown={data.setFallbackModeShown}
-                  setActiveTab={setActiveTab}
+                  onViewHelplines={openHelplines}
                 />
               </Suspense>
             )}
@@ -496,7 +507,7 @@ function MainApp() {
         <EPDSScreening
           show={showEPDS}
           onClose={() => setShowEPDS(false)}
-          onViewHelplines={() => { setShowEPDS(false); setActiveTab('help'); }}
+          onViewHelplines={() => { setShowEPDS(false); openHelplines(); }}
         />
       </Suspense>
 

@@ -61,7 +61,12 @@ const WATCHFUL_PHRASES: string[] = [
 ];
 
 function normalize(text: string): string {
-  return text.toLowerCase().replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+  return text
+    .toLowerCase()
+    // Phone keyboards type a curly apostrophe (don\u2019t), the phrase lists use a straight one.
+    // Without this, "I don\u2019t want to live" typed on an iPhone is missed.
+    .replace(/[\u2018\u2019\u201B\u02BC\u2032\u0060\u00B4\uFF07]/g, "'")
+    .replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export function detectCrisis(message: string): CrisisMatch {

@@ -26,7 +26,7 @@ interface ChatTabProps {
   setCrisisSurfaceShown: (v: boolean) => void;
   fallbackModeShown: boolean;
   setFallbackModeShown: (v: boolean) => void;
-  setActiveTab: (tab: 'home' | 'mood' | 'memory' | 'chat' | 'help') => void;
+  onViewHelplines: () => void;
 }
 
 export default React.memo(function ChatTab({
@@ -37,7 +37,7 @@ export default React.memo(function ChatTab({
   chatPrompts,
   crisisSurfaceShown, setCrisisSurfaceShown,
   fallbackModeShown, setFallbackModeShown,
-  setActiveTab,
+  onViewHelplines,
 }: ChatTabProps) {
   const { isListening, isSupported, startListening, stopListening } = useVoiceInput({
     onTranscript: (text) => setInputMessage(text),
@@ -99,7 +99,7 @@ export default React.memo(function ChatTab({
             </button>
           </div>
           <button
-            onClick={() => setActiveTab('help')}
+            onClick={onViewHelplines}
             className="w-full py-2.5 bg-white text-brand-rose rounded-2xl text-sm font-medium flex items-center justify-center gap-2 min-h-[44px] press-effect"
           >
             <Phone className="w-4 h-4" />

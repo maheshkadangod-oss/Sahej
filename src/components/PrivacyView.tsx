@@ -17,15 +17,16 @@ export default function PrivacyView() {
           </div>
           <h1 className="text-3xl font-serif font-semibold">Privacy Policy</h1>
         </div>
-        <p className="text-sm text-brand-sage mb-10">Sahej · Effective June 2026</p>
+        <p className="text-sm text-brand-sage mb-10">Sahej · Updated December 2026</p>
 
         <div className="space-y-8 text-[15px] leading-relaxed text-brand-ink/85">
           <section>
             <h2 className="text-xl font-serif font-medium mb-2">The short version</h2>
             <p>
-              Your story stays yours. Almost everything you write in Sahej — moods, journals,
-              chats with Asha, your baby's logs — lives <strong>on your device</strong>, not on our
-              servers. We collect the minimum we need to run the app, we never sell data, and we
+              Your story stays yours. What you write in Sahej, like moods, journals, chats with
+              Asha and your baby's logs, is saved <strong>on your device</strong>, not on our
+              servers. When you use an AI feature, the words it needs are sent to Google to
+              write the reply. We explain exactly when below. We collect the minimum we need to run the app, we never sell data, and we
               show no ads. You can delete everything at any time.
             </p>
           </section>
@@ -35,8 +36,9 @@ export default function PrivacyView() {
             <p>
               Mood entries, journal and gratitude entries, chat history with Asha, memory vault
               items, sleep / water / kegel logs, baby feeding and weight logs, vaccination records,
-              and your preferences. These are stored in your browser's local storage and never
-              uploaded. If you clear your browser data or use "Reset App", they're gone — we have
+              and your preferences. These are saved in your browser's local storage. We don't keep a
+              copy on our servers. The AI features below send some of them to Google when you use
+              them. If you clear your browser data or use "Reset App", they're gone — we have
               no copy. You can download a backup any time with "Export My Data" in Settings.
             </p>
           </section>
@@ -56,35 +58,51 @@ export default function PrivacyView() {
               </li>
               <li>
                 <strong>Push reminders</strong> — if you enable notifications, we store your device's
-                push subscription and the reminder schedule (e.g. vaccine due dates) so reminders can
-                reach you when the app is closed.
+                push subscription and the reminders themselves, such as vaccine due dates and feed
+                times. These can include your baby's name. Turning notifications off deletes them.
               </li>
               <li>
-                <strong>Feedback</strong> — anything you send through the feedback form.
+                <strong>Feedback</strong> — anything you send through the feedback form, with your
+                email if you add it.
               </li>
               <li>
                 <strong>Anonymous usage counts</strong> — a random device identifier (no name, no
-                email, no fingerprinting) so we can count visitors. It cannot be traced back to you.
+                email, no fingerprinting) so we can count visitors. We also use Vercel Web Analytics,
+                which counts page visits without cookies.
+              </li>
+              <li>
+                <strong>Crisis counts</strong> — when the app shows the crisis support message, we add
+                one to a daily total. We don't save who it was or what was written.
               </li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-serif font-medium mb-2">Talking with Asha</h2>
+            <h2 className="text-xl font-serif font-medium mb-2">Asha and the other AI features</h2>
             <p>
-              When you chat with Asha, your messages are sent through our server to Google's Gemini
-              API to generate a response, then returned to you. We do not store your conversations
-              on our servers — your chat history lives only on your device. Crisis detection runs
-              entirely on your device and works even offline.
+              These features send words through our server to Google's Gemini API, which writes the
+              reply. We don't store what is sent. Each one only runs when you use it:
+            </p>
+            <ul className="list-disc pl-5 space-y-2 my-3">
+              <li><strong>Chatting with Asha</strong> sends your recent messages in that chat and the name you asked to be called.</li>
+              <li><strong>"See My Insights"</strong> sends up to your last 14 mood entries, including any notes you wrote with them.</li>
+              <li><strong>Meal suggestions</strong> send your food preferences, allergies and whether you are breastfeeding.</li>
+              <li><strong>Speaking instead of typing</strong> uses your browser's own voice service, so your browser's maker (such as Google or Apple) may process the audio.</li>
+            </ul>
+            <p>
+              Checking a chat message for signs of crisis happens on your device and works offline.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-serif font-medium mb-2">Deleting your data</h2>
             <p>
-              In Settings you'll find <strong>"Delete my data"</strong> — it removes your sign-up
-              record from our servers, unsubscribes your device from notifications, and wipes
-              everything stored locally. No questions, no retention period, no "are you sure you
+              In Settings you'll find <strong>"Delete my data"</strong>. It removes your sign-up
+              record, any feedback sent with the same email, this device's visitor number and
+              reminders, and the share links made on this device. Then it wipes everything stored
+              locally. If we can't reach our servers, the app will tell you. Feedback sent without
+              an email can't be matched to you, so it stays. Share links made before December 2026
+              expire on their own within 30 days. No questions, no retention period, no "are you sure you
               really want to leave" emails.
             </p>
           </section>
@@ -94,7 +112,7 @@ export default function PrivacyView() {
             <ul className="list-disc pl-5 space-y-2">
               <li>We never sell or share your data with advertisers or data brokers.</li>
               <li>We show no ads.</li>
-              <li>We never read or upload your journals, chats, or mood entries.</li>
+              <li>We never read your journals, chats, or mood entries, and we never keep them on our servers.</li>
               <li>We never contact the people in your trusted contacts — those exist only on your device for <em>you</em> to reach.</li>
             </ul>
           </section>

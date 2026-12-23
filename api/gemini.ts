@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI } from '@google/genai';
-import { cors, getRedis, rateLimit } from './_shared.js';
+import { boundAiRequest, cors, getRedis, rateLimit, withinDailyAiLimit } from './_shared.js';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
@@ -32,11 +32,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { contents, systemInstruction, temperature = 0.7 } = req.body;
-
-    if (!contents || !Array.isArray(contents)) {
+    const request = boundAiRequest(req.body);
+    if (!request) {
       return res.status(400).json({ error: 'Invalid request: contents required' });
     }
+    if (!(await withinDailyAiLimit(redis))) {
+      return res.status(429).json({ error: 'Asha is resting for today. Please try again tomorrow.' });
+    }
+    const { contents, systemInstruction, temperature } = request;
 
     const genai = getAI();
     const response = await genai.models.generateContent({
@@ -45,6 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       config: {
         ...(systemInstruction ? { systemInstruction } : {}),
         temperature,
+        maxOutputTokens: 8192,
       },
     });
 
@@ -58,7 +62,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(429).json({ error: 'Rate limited by Gemini. Try again shortly.' });
     }
     if (msg.includes('API_KEY') || msg.includes('401') || msg.includes('403')) {
-      return res.status(401).json({ error: 'Invalid API key configured on server.' });
+      return res.status(503).json({ error: 'AI not configured.' });
     }
     return res.status(500).json({ error: 'AI service temporarily unavailable.' });
   }

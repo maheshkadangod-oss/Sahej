@@ -79,17 +79,29 @@ export async function syncPushReminders(reminders: PushReminder[]): Promise<bool
   }
 }
 
-/** Tell the server to forget this device (called when the user turns notifications off). */
-export async function unsyncPush(): Promise<void> {
-  if (!isPushConfigured() || !isPushSupported()) return;
+/**
+ * Tell the server to forget this device (notifications turned off, app reset, data deleted).
+ * Returns true once the server has confirmed, or if it never knew this device.
+ */
+export async function unsyncPush(): Promise<boolean> {
+  const token = localStorage.getItem('sahej_push_token');
+  if (!token) return true;
+  // Not awaited: `ready` never settles if no service worker is installed, and that must not
+  // hold up the server request below.
+  if (isPushSupported()) {
+    void navigator.serviceWorker.ready
+      .then(reg => reg.pushManager.getSubscription())
+      .then(sub => sub?.unsubscribe())
+      .catch(() => {});
+  }
   try {
-    const reg = await navigator.serviceWorker.ready;
-    const subscription = await reg.pushManager.getSubscription();
-    await subscription?.unsubscribe().catch(() => {});
-    await fetch('/api/push', {
+    const resp = await fetch('/api/push', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'unsubscribe', token: getDeviceToken() }),
-    }).catch(() => {});
-  } catch { /* best-effort */ }
+      body: JSON.stringify({ action: 'unsubscribe', token }),
+    });
+    return resp.ok;
+  } catch {
+    return false;
+  }
 }

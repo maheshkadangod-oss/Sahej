@@ -58,6 +58,7 @@ interface HomeTabProps {
   companion: CompanionData;
   startResetActivity: (activity: ResetActivity) => void;
   setActiveTab: (tab: Tab) => void;
+  onViewHelplines: () => void;
   onTalkToAsha: (message: string) => void;
   // Breathing
   isBreathing: boolean;
@@ -72,7 +73,7 @@ interface HomeTabProps {
 }
 
 export default function HomeTab({
-  data, gamification, moodInsights, companion, startResetActivity, setActiveTab, onTalkToAsha,
+  data, gamification, moodInsights, companion, startResetActivity, setActiveTab, onViewHelplines, onTalkToAsha,
   isBreathing, setIsBreathing, breathPhase, breathLabel,
   kegelActive, setKegelActive, kegelPhase, kegelReps,
 }: HomeTabProps) {
@@ -182,7 +183,7 @@ export default function HomeTab({
       <motion.button
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.97 }}
-        onClick={() => setActiveTab('help')}
+        onClick={onViewHelplines}
         className="w-full py-4 bg-brand-rose text-white rounded-3xl text-base font-medium flex items-center justify-center gap-2.5 min-h-[56px] shadow-md press-effect"
       >
         <Phone className="w-5 h-5" />
@@ -228,7 +229,7 @@ export default function HomeTab({
                 <div className="flex-1">
                   <p className="text-sm text-brand-ink/80">{t('lowMoodAlert')}</p>
                   <button
-                    onClick={() => setActiveTab('help')}
+                    onClick={onViewHelplines}
                     className="text-xs text-brand-clay font-medium mt-2 underline"
                   >
                     {t('viewHelplines')}

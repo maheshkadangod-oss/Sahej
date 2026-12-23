@@ -4,6 +4,8 @@ import { getRedis, cors, rateLimit } from './_shared.js';
 // In-memory fallback when Redis is not configured
 const memoryStore = new Map<string, { data: any; expiresAt: number }>();
 
+const TOKEN_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
 const TTL_SECONDS = 30 * 24 * 3600; // 30 days
 
 function cleanupMemoryStore() {
@@ -17,6 +19,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(200).end();
 
+  // Someone's mood summary: never let a browser or proxy keep a copy.
+  res.setHeader('Cache-Control', 'no-store');
+
   const redis = getRedis();
   const ip = (req.headers['x-real-ip'] as string) || 'unknown';
 
@@ -25,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!(await rateLimit(redis, ip, 'share-read', 30))) return res.status(429).json({ error: 'Too many requests' });
 
     const token = req.query.token;
-    if (!token || typeof token !== 'string') {
+    if (typeof token !== 'string' || !TOKEN_RE.test(token)) {
       return res.status(400).json({ error: 'Token required' });
     }
 
@@ -44,9 +49,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // POST /api/share — create a new share link
   if (req.method === 'POST') {
-    if (!(await rateLimit(redis, ip, 'share-create', 5))) return res.status(429).json({ error: 'Too many requests' });
-
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    // Deletes get their own, roomier limit so erasing several links at once is not blocked.
+    const [scope, max] = body.action === 'delete' ? ['share-delete', 60] as const : ['share-create', 5] as const;
+    if (!(await rateLimit(redis, ip, scope, max))) return res.status(429).json({ error: 'Too many requests' });
+
+    // Erasure: whoever holds the unguessable link token can switch the link off early.
+    if (body.action === 'delete') {
+      if (typeof body.token !== 'string' || !TOKEN_RE.test(body.token)) {
+        return res.status(400).json({ error: 'Token required' });
+      }
+      if (redis) await redis.del(`share_${body.token}`);
+      else memoryStore.delete(body.token);
+      return res.status(200).json({ success: true });
+    }
+
     const { displayName, moodSummary } = body;
 
     if (!displayName || typeof displayName !== 'string') {

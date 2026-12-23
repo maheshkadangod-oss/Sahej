@@ -63,16 +63,17 @@ async function callProxy(
       body: JSON.stringify({ contents, systemInstruction, temperature }),
     });
     if (!resp.ok) {
-      // 503 = no server key; 429 = rate limited; etc. Mark unavailable so features degrade.
-      proxyAvailable = false;
+      // Only 503 means "no server key". Anything else (rate limit, Google hiccup) is temporary,
+      // so this message falls back but the next one still tries.
+      proxyAvailable = resp.status === 503 ? false : null;
       return null;
     }
     proxyAvailable = true;
     const data = await resp.json();
     return data.text || null;
   } catch {
-    // Network error / offline
-    proxyAvailable = false;
+    // Network error / offline. Temporary: must not switch Asha off until the page is reloaded.
+    proxyAvailable = null;
     return null;
   }
 }
@@ -100,4 +101,4 @@ export async function getGeminiResponse(
 // Check proxy availability on module load (non-blocking)
 fetch('/api/gemini', { method: 'OPTIONS' })
   .then(r => { proxyAvailable = r.ok; })
-  .catch(() => { proxyAvailable = false; });
+  .catch(() => { /* offline at launch: stay unknown so queued messages send on reconnect */ });

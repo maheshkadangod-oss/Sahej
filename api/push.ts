@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
-import { getRedis, cors, rateLimit } from './_shared.js';
+import { getRedis, cors, rateLimit, isDeviceId } from './_shared.js';
 
 // Only the major browser push services are accepted as subscription endpoints. Prevents
 // the subscribe endpoint from being abused as an open POST relay to arbitrary hosts.
@@ -125,7 +125,7 @@ async function route(req: VercelRequest, res: VercelResponse) {
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const { action, token } = body;
-    if (!token || typeof token !== 'string') return res.status(400).json({ error: 'token required' });
+    if (!isDeviceId(token)) return res.status(400).json({ error: 'token required' });
     if (!redis) return res.status(200).json({ ok: true }); // no DB → silently succeed
 
     if (action === 'unsubscribe') {
@@ -136,19 +136,24 @@ async function route(req: VercelRequest, res: VercelResponse) {
 
     if (action === 'subscribe') {
       const { subscription, reminders } = body;
-      if (!subscription?.endpoint) return res.status(400).json({ error: 'subscription required' });
+      if (typeof subscription?.endpoint !== 'string') return res.status(400).json({ error: 'subscription required' });
       // Allow only well-known push services as the subscription endpoint, so this endpoint
       // can't be abused as an open relay to arbitrary URLs.
       if (!isAllowedPushEndpoint(subscription.endpoint)) {
         return res.status(400).json({ error: 'unsupported push service' });
       }
+      const { endpoint, keys } = subscription;
+      if (endpoint.length > 1000 || typeof keys?.p256dh !== 'string' || keys.p256dh.length > 200
+        || typeof keys?.auth !== 'string' || keys.auth.length > 100) {
+        return res.status(400).json({ error: 'invalid subscription' });
+      }
       const clean: StoredReminder[] = Array.isArray(reminders)
         ? reminders
             .filter((r: any) => r && r.id && typeof r.fireAt === 'number')
             .slice(0, 50)
-            .map((r: any) => ({ id: String(r.id), fireAt: r.fireAt, title: String(r.title || 'Sahej').slice(0, 80), body: String(r.body || '').slice(0, 200) }))
+            .map((r: any) => ({ id: String(r.id).slice(0, 80), fireAt: r.fireAt, title: String(r.title || 'Sahej').slice(0, 80), body: String(r.body || '').slice(0, 200) }))
         : [];
-      await redis.set(`push:data:${token}`, { subscription, reminders: clean }, { ex: 400 * 24 * 3600 });
+      await redis.set(`push:data:${token}`, { subscription: { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } }, reminders: clean }, { ex: 400 * 24 * 3600 });
       await redis.sadd('push:tokens', token);
       return res.status(200).json({ ok: true, count: clean.length });
     }
