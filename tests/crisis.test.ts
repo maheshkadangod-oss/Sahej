@@ -22,3 +22,16 @@ test('every Call button dials plain digits', () => {
     if (h.type !== 'text') assert.match(telHref(h.number), /^tel:\+?\d{3,13}$/, h.name);
   }
 });
+
+test('every country starts with an emergency number, and 24/7 lines come before limited ones', () => {
+  for (const c of helplineData) {
+    assert.equal(c.helplines[0].name, 'Emergency services', c.country);
+    const always = c.helplines.map(h => h.available === '24/7');
+    assert.deepEqual(always, [...always].sort((a, b) => Number(b) - Number(a)), c.country);
+  }
+});
+
+test('numbers the organisations no longer list stay out', () => {
+  const dialled = helplineData.flatMap(c => c.helplines.map(h => telHref(h.number)));
+  for (const old of ['tel:18602662345', 'tel:08046110007', 'tel:08081961776']) assert.ok(!dialled.includes(old), old);
+});
