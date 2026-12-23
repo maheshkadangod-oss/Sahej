@@ -85,7 +85,7 @@ export default React.memo(function ChatTab({
               <div>
                 <p className="font-medium text-sm mb-1">You deserve support right now</p>
                 <p className="text-xs text-white/90 leading-relaxed">
-                  Please reach out. The helplines are free, confidential, and will not judge you.
+                  Please reach out to someone who can help. You don't need the right words.
                 </p>
               </div>
             </div>

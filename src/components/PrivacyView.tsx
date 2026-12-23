@@ -90,7 +90,8 @@ export default function PrivacyView() {
               <li><strong>Speaking instead of typing</strong> uses your browser's own voice service, so your browser's maker (such as Google or Apple) may process the audio.</li>
             </ul>
             <p>
-              Checking a chat message for signs of crisis happens on your device and works offline.
+              Checking a chat message for signs of crisis happens on your device first and works offline.
+              Asha also watches for them when she writes a reply, so the app can show you the helplines.
             </p>
           </section>
 

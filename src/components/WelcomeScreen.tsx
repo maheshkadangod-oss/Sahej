@@ -63,7 +63,7 @@ export default function WelcomeScreen({
             ['💬', 'Asha — a caring companion to talk to, any hour'],
             ['🫶', 'Mood check-ins and a 10-question wellbeing screen'],
             ['🍼', "Baby's feeds, growth and vaccine reminders"],
-            ['🔒', 'Private by design — your entries stay on your phone'],
+            ['🔒', "Your logs are saved on your phone. When you chat with Asha, Google's AI writes the reply"],
           ].map(([emoji, text]) => (
             <p key={text} className="text-[13px] text-brand-ink/80 flex items-start gap-2.5">
               <span className="shrink-0">{emoji}</span>
@@ -130,7 +130,7 @@ export default function WelcomeScreen({
         </button>
 
         <p className="text-[11px] text-brand-sage/80">
-          {canSubmit ? 'Your details stay private — used only to personalize Sahej.' : 'Name and email are required to continue.'}
+          {canSubmit ? 'We use these to personalize Sahej and, rarely, to send you updates. We never sell them.' : 'Name and email are required to continue.'}
           {' '}
           <a href="/privacy" className="underline underline-offset-2 text-brand-clay">Privacy policy</a>
         </p>
