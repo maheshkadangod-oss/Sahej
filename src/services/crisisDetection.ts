@@ -45,13 +45,57 @@ const CRISIS_PHRASES: string[] = [
   'shake the baby',
   'drop my baby',
   'drown my baby',
+  // Harm to herself
+  'hurting myself', 'cutting myself', 'want to cut myself', 'hang myself',
+  'ending my life', 'ending it all', 'take my own life', 'taking my own life',
+  "don't want to be alive", "don't want to exist", 'wish i was dead', 'wish i were dead', 'rather be dead',
+  'tired of living', 'no reason to live', 'nothing to live for', 'not worth living',
+  'sleep and never wake up', "don't want to wake up anymore",
+  'take all my pills', 'take all the pills', 'want to overdose', 'jump off the balcony', 'jump off a bridge',
+  'better off if i was gone', 'better off if i died',
+  // Harm to the baby
+  'kill the baby', 'killing my baby', 'killing the baby', 'shaking my baby', 'shaking the baby', 'drown the baby',
+  'want to smother my baby', 'want to smother the baby', 'want to throw my baby',
+  // "hurt the baby" alone would fire on "does coffee hurt the baby?", so these need the intent or fear in front.
+  ...[
+    'want to hurt', 'going to hurt', 'might hurt', "i'll hurt",
+    'thoughts of hurting', 'scared of hurting', 'afraid of hurting',
+    'thoughts of harming', 'scared of harming', 'afraid of harming',
+  ].flatMap(start => ['my baby', 'the baby', 'him', 'her', 'them'].map(who => `${start} ${who}`)),
+  // Possible postpartum psychosis
+  'voices telling me', 'voices are telling me',
+];
+
+// Everyday spoken Hindi and Malayalam, in English letters and in script. fold() evens out spellings,
+// so "jeena nahin", "jina nahi" and "jeena nhi" need only one entry.
+// Not yet checked by a clinician.
+const HINDI_CRISIS: string[] = [
+  'mujhe marna hai', 'marna chahti', 'mar jana hai', 'mar jana chahti', 'marne ka man', 'mar jane ka man', 'main mar jau', 'kash main mar',
+  'jeena nahi', 'nahi jeena', 'jeene ka man nahi', 'jeene ka koi matlab nahi', 'jeene ka koi fayda nahi', 'zinda nahi rehna', 'zinda nahi rahna',
+  'zindagi se thak', 'zindagi se tang', 'khud ko khatam', 'apne aap ko khatam', 'khud ko maar', 'khud ko hurt', 'apne aap ko hurt',
+  'apni jaan le', 'apni jaan de', 'khudkushi', 'aatmahatya',
+  'bacche ko maar du', 'bacche ko maar daal', 'baby ko maar du', 'baby ko maar daal',
+  'मुझे मरना है', 'मरना चाहती', 'मर जाना है', 'मर जाना चाहती', 'मरने का मन', 'मर जाने का मन', 'मैं मर जाऊं', 'काश मैं मर',
+  'जीना नहीं', 'नहीं जीना', 'जीने का मन नहीं', 'जिंदा नहीं रहना', 'जिंदगी से थक', 'जिंदगी से तंग', 'खुद को खत्म', 'खुद को मार',
+  'अपनी जान ले', 'अपनी जान दे', 'सुसाइड', 'खुदकुशी', 'आत्महत्या', 'बच्चे को मार दूं', 'बच्चे को मार डाल',
+];
+
+const MALAYALAM_CRISIS: string[] = [
+  'chathal mathi', 'marichal mathi', 'chavan thonnunnu', 'chakan thonnunnu', 'marikkan thonnunnu', 'marikkanam', 'chavanam', 'chakanam',
+  'jeevikkanda', 'jeevikkenda', 'jeevikkan vayya', 'jeevikkan thonnunnilla', 'jeevitham maduthu', 'jeevitham venda', 'aathmahathya',
+  'kunjine koll', 'vavaye koll',
+  'ചത്താൽ മതി', 'മരിച്ചാൽ മതി', 'ചാവാൻ തോന്നുന്നു', 'ചാകാൻ തോന്നുന്നു', 'മരിക്കാൻ തോന്നുന്നു', 'മരിക്കണം', 'ചാവണം', 'ചാകണം',
+  'ജീവിക്കണ്ട', 'ജീവിക്കേണ്ട', 'ജീവിക്കാൻ വയ്യ', 'ജീവിക്കാൻ തോന്നുന്നില്ല', 'ജീവിതം മടുത്തു', 'ജീവിതം വേണ്ട', 'ആത്മഹത്യ',
+  'കുഞ്ഞിനെ കൊല്ല', 'വാവയെ കൊല്ല',
 ];
 
 // Lower-confidence phrases — acknowledge distress gently but don't crisis-route
 const WATCHFUL_PHRASES: string[] = [
   'hate my baby',
   'hate being a mom',
-  'regret having',
+  'regret having my baby', 'regret having a baby', 'regret having this baby', 'regret having kids', 'regret becoming a m',
+  'wish i never had this baby', 'wish i never had a baby',
+  'want to end it', 'i hate myself', 'feel like a burden', "can't take it anymore",
   "can't do this anymore",
   'cant do this anymore',
   "i'm broken",
@@ -60,28 +104,45 @@ const WATCHFUL_PHRASES: string[] = [
   'nobody cares',
 ];
 
+const INDIAN_WATCHFUL: string[] = [
+  'njan chathal', 'njan marichal', 'ഞാൻ ചത്താൽ', 'ഞാൻ മരിച്ചാൽ',
+];
+
 function normalize(text: string): string {
   return text
     .toLowerCase()
-    // Phone keyboards type a curly apostrophe (don\u2019t), the phrase lists use a straight one.
-    // Without this, "I don\u2019t want to live" typed on an iPhone is missed.
-    .replace(/[\u2018\u2019\u201B\u02BC\u2032\u0060\u00B4\uFF07]/g, "'")
-    .replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+    // Phones type a curly apostrophe (don\u2019t) and many people type none (dont). Dropping it
+    // from both the message and the phrases makes all three spellings match.
+    .replace(/['\u2018\u2019\u201B\u02BC\u2032\u0060\u00B4\uFF07]/g, '')
+    .replace(/[.,!?;:\u0964]/g, '').replace(/\s+/g, ' ').trim();
 }
+
+/** Evens out the many ways people spell Hindi and Malayalam, in English letters and in script. */
+function fold(text: string): string {
+  return normalize(text)
+    .replace(/\b(nahin|nhi|nai)\b/g, 'nahi')
+    .replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/chch/g, 'ch').replace(/th/g, 't')
+    .replace(/([a-z])\1+/g, '$1')
+    // Hindi script: ignore the nukta dot, treat chandrabindu as anusvara
+    .normalize('NFD').replace(/\u093C/g, '').replace(/\u0901/g, '\u0902')
+    // Malayalam script: older phones write the final n and l as letter + virama + joiner
+    .replace(/\u0D28\u0D4D\u200D/g, '\u0D7B').replace(/\u0D32\u0D4D\u200D/g, '\u0D7D').replace(/[\u200C\u200D]/g, '');
+}
+
+const PHRASES: { severity: 'crisis' | 'watchful'; clean: (text: string) => string; list: string[] }[] = [
+  { severity: 'crisis', clean: normalize, list: CRISIS_PHRASES },
+  { severity: 'crisis', clean: fold, list: [...HINDI_CRISIS, ...MALAYALAM_CRISIS] },
+  { severity: 'watchful', clean: normalize, list: WATCHFUL_PHRASES },
+  { severity: 'watchful', clean: fold, list: INDIAN_WATCHFUL },
+];
 
 export function detectCrisis(message: string): CrisisMatch {
   if (!message) return { severity: null, matchedPhrase: '' };
-  const norm = normalize(message);
 
-  for (const phrase of CRISIS_PHRASES) {
-    if (norm.includes(phrase)) {
-      return { severity: 'crisis', matchedPhrase: phrase };
-    }
-  }
-  for (const phrase of WATCHFUL_PHRASES) {
-    if (norm.includes(phrase)) {
-      return { severity: 'watchful', matchedPhrase: phrase };
-    }
+  for (const { severity, clean, list } of PHRASES) {
+    const text = clean(message);
+    const matchedPhrase = list.find(phrase => text.includes(clean(phrase)));
+    if (matchedPhrase) return { severity, matchedPhrase };
   }
 
   return { severity: null, matchedPhrase: '' };
