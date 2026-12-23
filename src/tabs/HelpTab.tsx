@@ -8,7 +8,6 @@ import { milestones, parentingTips, resourceLinks } from '../data/resources';
 import { partnerSections } from '../data/partnerContent';
 import { redFlags, redFlagsIntro, emergencyRefLines } from '../data/redFlags';
 import { doctorSays, doctorSaysIntro, doctorSaysCategories } from '../data/doctorSays';
-import ClinicalByline from '../components/ClinicalByline';
 import type { ResourceSubTab } from '../types';
 
 interface HelpTabProps {
@@ -37,7 +36,7 @@ export default React.memo(function HelpTab({
         {([
           { id: 'helplines' as ResourceSubTab, label: t('helplines') },
           { id: 'redflags' as ResourceSubTab, label: 'Red Flags' },
-          { id: 'doctorsays' as ResourceSubTab, label: 'Doctor Says' },
+          { id: 'doctorsays' as ResourceSubTab, label: '3am Questions' },
           { id: 'growth' as ResourceSubTab, label: t('babyGrowth') },
           { id: 'tips' as ResourceSubTab, label: t('tips') },
           { id: 'resources' as ResourceSubTab, label: t('resources') },
@@ -299,8 +298,6 @@ function RedFlagsSection() {
         </div>
       </div>
 
-      <ClinicalByline source="redFlags" />
-
       <div>
         <p className="text-xs uppercase tracking-wide text-brand-rose font-medium mb-2 px-1">Call now / go to ER</p>
         <div className="space-y-2">
@@ -382,13 +379,11 @@ function DoctorSaysSection() {
         <div className="flex items-start gap-3">
           <Stethoscope className="w-5 h-5 text-brand-sage shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-base font-medium mb-1">Doctor Says</h3>
+            <h3 className="text-base font-medium mb-1">3am Questions</h3>
             <p className="text-xs text-brand-ink/70 leading-relaxed italic">{doctorSaysIntro}</p>
           </div>
         </div>
       </div>
-
-      <ClinicalByline source="doctorSays" />
 
       {/* Category pills */}
       <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 custom-scrollbar">

@@ -121,7 +121,7 @@ export default function PrivacyView() {
             <h2 className="text-xl font-serif font-medium mb-2">A note on what Sahej is</h2>
             <p>
               Sahej is a wellness companion, not a medical device, and Asha is not a clinician. The
-              EPDS screening and health content are general reference, reviewed for accuracy, but
+              EPDS screening and health content are general reference. They have not been reviewed by a doctor, and
               they don't replace professional medical advice. If you are in crisis, please use the
               emergency helplines in the Help tab or contact local emergency services.
             </p>

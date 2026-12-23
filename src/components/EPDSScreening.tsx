@@ -9,7 +9,6 @@ import {
   interpretEPDS,
   type EPDSResult,
 } from '../data/epds';
-import ClinicalByline from './ClinicalByline';
 
 const HISTORY_KEY = 'sahej_epds_history';
 
@@ -148,8 +147,6 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                     <p className="text-brand-sage italic">Your answers stay on your phone. Nobody else will see them.</p>
                   </div>
 
-                  <ClinicalByline source="epds" />
-
                   {history.length > 0 && (
                     <div className="mt-4 bg-white/40 dark:bg-white/5 rounded-2xl p-4 border border-brand-clay/15">
                       <p className="text-xs text-brand-sage mb-2">Last check-in</p>
@@ -255,8 +252,6 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                   <p className="text-[11px] text-brand-sage italic text-center">
                     This is a screening tool, not a diagnosis. Only a doctor can diagnose.
                   </p>
-                  <ClinicalByline source="epds" compact className="text-center" />
-
                   <button
                     onClick={onClose}
                     className="w-full py-3 bg-brand-clay text-white rounded-2xl text-sm font-medium press-effect min-h-[48px]"

@@ -61,7 +61,7 @@ export default function WelcomeScreen({
         <div className="text-left bg-white/40 border border-brand-clay/10 rounded-2xl px-5 py-4 mb-8 space-y-2.5">
           {[
             ['💬', 'Asha — a caring companion to talk to, any hour'],
-            ['🫶', 'Mood check-ins and a doctor-grade wellbeing screen'],
+            ['🫶', 'Mood check-ins and a 10-question wellbeing screen'],
             ['🍼', "Baby's feeds, growth and vaccine reminders"],
             ['🔒', 'Private by design — your entries stay on your phone'],
           ].map(([emoji, text]) => (

@@ -8,7 +8,6 @@ import { t } from '../strings';
 import { useVoiceInput } from '../hooks/useVoiceInput';
 import { useOnline } from '../hooks/useOnline';
 import { fallbackOptions, fallbackIntro } from '../data/fallbackResponses';
-import ClinicalByline from '../components/ClinicalByline';
 import type { ChatMessage } from '../types';
 
 interface ChatTabProps {
@@ -105,7 +104,6 @@ export default React.memo(function ChatTab({
             <Phone className="w-4 h-4" />
             View Emergency Helplines
           </button>
-          <ClinicalByline source="crisis" compact className="!text-white/80 mt-3 block" />
         </motion.div>
       )}
 

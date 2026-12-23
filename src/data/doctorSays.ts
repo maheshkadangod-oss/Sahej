@@ -1,4 +1,4 @@
-// "What your doctor actually says" — curated answers to the 15 most common
+// "3am Questions" (not written or reviewed by a doctor) — curated answers to the 15 most common
 // postpartum anxieties. Written in plain language, based on:
 // - WHO postnatal care guidelines (2022)
 // - ACOG Optimizing Postpartum Care guidance
@@ -18,7 +18,7 @@ export interface DoctorSays {
 }
 
 export const doctorSaysIntro =
-  "The 3am questions you didn't want to Google. Plain answers, written to sound like a doctor who has time for you.";
+  "The 3am questions you didn't want to Google. Plain, general answers. Your own doctor knows you and your baby best.";
 
 export const doctorSays: DoctorSays[] = [
   // --- Baby sleep ---
