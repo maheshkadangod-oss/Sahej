@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectCrisis } from '../src/services/crisisDetection';
+import { CRISIS_RESPONSE, WATCHFUL_RESPONSE, detectCrisis } from '../src/services/crisisDetection';
 import { helplineData, telHref } from '../src/data/helplines';
 
 test('phrases match with the curly apostrophes phones type', () => {
@@ -73,3 +73,8 @@ test('everyday messages in all three languages stay quiet', () => all(null, [
   'kunjinu pani undu', 'enikku urangiyal mathi', 'vava karayunnu', 'enikku chaya kudikkan thonnunnu', 'urakkam varunnilla',
   'കുഞ്ഞിന് പനി ഉണ്ട്', 'എനിക്ക് ഉറങ്ങണം',
 ]));
+
+test('the crisis reply says what to do and makes no promises', () => {
+  for (const must of ['emergency services', 'button above', 'cot']) assert.ok(CRISIS_RESPONSE.includes(must), must);
+  for (const never of [/take your baby/i, /needs you/i, /one tap/i]) assert.doesNotMatch(CRISIS_RESPONSE + WATCHFUL_RESPONSE, never);
+});

@@ -77,7 +77,7 @@ export default React.memo(function ChatTab({
           aria-live="assertive"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 bg-brand-rose text-white rounded-2xl p-4 shadow-md"
+          className="mb-4 bg-[#9B3A4A] text-white rounded-2xl p-4 shadow-md"
         >
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-start gap-2 flex-1">
@@ -99,7 +99,7 @@ export default React.memo(function ChatTab({
           </div>
           <button
             onClick={onViewHelplines}
-            className="w-full py-2.5 bg-white text-brand-rose rounded-2xl text-sm font-medium flex items-center justify-center gap-2 min-h-[44px] press-effect"
+            className="w-full py-2.5 bg-white text-[#9B3A4A] rounded-2xl text-sm font-medium flex items-center justify-center gap-2 min-h-[44px] press-effect"
           >
             <Phone className="w-4 h-4" />
             View Emergency Helplines

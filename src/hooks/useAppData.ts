@@ -134,7 +134,15 @@ export function useAppData() {
 
   // Chat scroll
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const end = chatEndRef.current;
+    const list = end?.parentElement;
+    if (list && chatHistory[chatHistory.length - 1]?.parts[0]?.text === CRISIS_RESPONSE) {
+      // Start at the top of this reply: scrolling to the end hides "call emergency services" on a phone.
+      const reply = list.children[chatHistory.length - 1];
+      if (reply) list.scrollTo({ top: list.scrollTop + reply.getBoundingClientRect().top - list.getBoundingClientRect().top });
+      return;
+    }
+    end?.scrollIntoView({ behavior: 'smooth' });
   }, [chatHistory, isTyping]);
 
   // ---- Derived values ----

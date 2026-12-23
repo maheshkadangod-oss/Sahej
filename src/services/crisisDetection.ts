@@ -1,7 +1,7 @@
 // Crisis keyword detection
 // Conservative high-precision list — we'd rather miss some than false-alarm.
 // These phrases indicate an immediate safety concern and short-circuit the AI
-// to deliver a specific, human-reviewed supportive message.
+// to deliver a specific, fixed supportive message.
 //
 // IMPORTANT: This is not a diagnostic tool. It's a safety net.
 // The response is always "I hear you" — never minimizing, never lecturing,
@@ -148,21 +148,23 @@ export function detectCrisis(message: string): CrisisMatch {
   return { severity: null, matchedPhrase: '' };
 }
 
-// Canned response for crisis — never AI-generated, always human-reviewed.
-// The tone: short, present, non-judgmental, action-oriented.
-export const CRISIS_RESPONSE = `I hear you. What you're feeling is real, and you don't have to carry it alone right now.
+// Fixed replies, never AI-generated. Approved by the founder in December 2026, not yet read by a clinician.
+// Make no promises we can't keep, and never use guilt.
+export const CRISIS_RESPONSE = `I'm really glad you told me. You don't have to carry this alone.
 
-Please reach out to someone who can stay with you through this moment — a crisis helpline, your partner, a trusted person, or your doctor.
+If you or your baby may be in danger right now, call emergency services and wake someone near you.
 
-The helplines below are free and confidential. They will not judge you. They will not take your baby. They are trained to listen.
+If you're scared you might hurt your baby, lay them down in the cot, step into another room, and call someone.
 
-You matter. Your baby needs you here. Help is one tap away.`;
+Tap the button above to talk to a real person. You don't need the right words. "I'm not okay" is enough.
 
-export const WATCHFUL_RESPONSE = `That sounds really heavy. What you're feeling is valid — you're not broken for feeling this way.
+Please don't be alone with this. Call one person you trust now.`;
 
-If this is getting harder to carry, the helplines below are free and safe to call. No one will judge you.
+export const WATCHFUL_RESPONSE = `That sounds really heavy. Feeling this doesn't make you a bad mother.
 
-Do you want to tell me more about what's happening? I'm here.`;
+If it gets harder, the button above has people you can call.
+
+What has been the hardest part today?`;
 
 // Fire-and-forget anonymous log of crisis event (for founders to see aggregate frequency).
 // No user content, no identifiers — just a timestamped count.
