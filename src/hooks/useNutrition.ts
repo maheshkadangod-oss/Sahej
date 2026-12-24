@@ -67,7 +67,6 @@ Requirements:
 
       const text = await callGemini(
         [{ role: 'user', parts: [{ text: prompt }] }],
-        { temperature: 0.9 },
       );
 
       const newSuggestion: MealSuggestion = {

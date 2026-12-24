@@ -84,13 +84,12 @@ Keep responses concise but meaningful. Use soft formatting.`;
 async function callProxy(
   contents: { role: string; parts: { text: string }[] }[],
   systemInstruction?: string,
-  temperature = 0.7,
 ): Promise<string | null> {
   try {
     const resp = await fetch('/api/gemini', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents, systemInstruction, temperature }),
+      body: JSON.stringify({ contents, systemInstruction }),
     });
     if (!resp.ok) {
       // Only 503 means "no server key". Anything else (rate limit, Google hiccup) is temporary,
@@ -112,10 +111,10 @@ async function callProxy(
 // try/catch paths surface the supportive fallback instead of a broken state.
 export async function callGemini(
   contents: { role: string; parts: { text: string }[] }[],
-  options?: { systemInstruction?: string; temperature?: number },
+  options?: { systemInstruction?: string },
 ): Promise<string> {
-  const { systemInstruction, temperature = 0.7 } = options || {};
-  const result = await callProxy(contents, systemInstruction, temperature);
+  const { systemInstruction } = options || {};
+  const result = await callProxy(contents, systemInstruction);
   if (result === null) throw new Error('AI temporarily unavailable');
   return result;
 }

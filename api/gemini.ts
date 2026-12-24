@@ -39,15 +39,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!(await withinDailyAiLimit(redis))) {
       return res.status(429).json({ error: 'Asha is resting for today. Please try again tomorrow.' });
     }
-    const { contents, systemInstruction, temperature } = request;
+    const { contents, systemInstruction } = request;
 
     const genai = getAI();
     const response = await genai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      // Gemini 3 models no longer take temperature, top_p or top_k, so don't send them.
+      model: 'gemini-3.5-flash-lite',
       contents,
       config: {
         ...(systemInstruction ? { systemInstruction } : {}),
-        temperature,
         maxOutputTokens: 8192,
       },
     });
@@ -64,6 +64,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (msg.includes('API_KEY') || msg.includes('401') || msg.includes('403')) {
       return res.status(503).json({ error: 'AI not configured.' });
     }
-    return res.status(500).json({ error: 'AI service temporarily unavailable.' });
+    // Google's status number only, so an outage can be diagnosed without exposing details.
+    const status = (error as { status?: unknown })?.status;
+    return res.status(500).json({ error: 'AI service temporarily unavailable.', code: typeof status === 'number' ? status : null });
   }
 }

@@ -63,7 +63,6 @@ Guidelines:
 
       const text = await callGemini(
         [{ role: 'user', parts: [{ text: prompt }] }],
-        { temperature: 0.6 },
       );
 
       let summary = text;

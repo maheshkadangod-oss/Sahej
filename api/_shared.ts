@@ -132,7 +132,6 @@ const MAX_SYSTEM_CHARS = 4_000;
 export interface AiRequest {
   contents: { role: 'user' | 'model'; parts: { text: string }[] }[];
   systemInstruction?: string;
-  temperature: number;
 }
 
 export function boundAiRequest(body: any): AiRequest | null {
@@ -151,14 +150,14 @@ export function boundAiRequest(body: any): AiRequest | null {
   }
   // A conversation has to open with her words, not with a reply cut off from its question.
   while (contents.length > 0 && contents[0].role === 'model') contents.shift();
+  // Google refuses a request that ends with one of Asha's own replies.
+  while (contents.length > 0 && contents[contents.length - 1].role === 'model') contents.pop();
   if (contents.length === 0) return null;
 
-  const t = typeof body.temperature === 'number' && Number.isFinite(body.temperature) ? body.temperature : 0.7;
   return {
     contents,
     ...(typeof body.systemInstruction === 'string' && body.systemInstruction
       ? { systemInstruction: body.systemInstruction.slice(0, MAX_SYSTEM_CHARS) }
       : {}),
-    temperature: Math.min(1, Math.max(0, t)),
   };
 }

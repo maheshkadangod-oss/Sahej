@@ -15,7 +15,7 @@ test('unusable bodies are refused', () => {
 test('a normal chat passes through unchanged', () => {
   const contents = [msg('user', 'hi'), msg('model', 'hello'), msg('user', 'tired')];
   assert.deepEqual(boundAiRequest({ contents, systemInstruction: 'be kind', temperature: 0.6 }),
-    { contents, systemInstruction: 'be kind', temperature: 0.6 });
+    { contents, systemInstruction: 'be kind' });
 });
 
 test('long chats keep the newest messages and start with the user', () => {
@@ -26,11 +26,10 @@ test('long chats keep the newest messages and start with the user', () => {
   assert.equal(out.at(-1)!.parts[0].text, 'm100');
 });
 
-test('size, temperature and prompt are capped', () => {
+test('size and prompt are capped', () => {
   const r = boundAiRequest({ contents: Array.from({ length: 40 }, () => msg('user', 'x'.repeat(50_000))), systemInstruction: 'y'.repeat(99_999), temperature: 99 })!;
   assert.ok(r.contents.reduce((n, m) => n + m.parts[0].text.length, 0) <= 60_000);
   assert.equal(r.systemInstruction!.length, 4_000);
-  assert.equal(r.temperature, 1);
 });
 
 test('the daily AI limit stops calls once it is reached', async () => {
@@ -38,4 +37,9 @@ test('the daily AI limit stops calls once it is reached', async () => {
   const go = () => withinDailyAiLimit(getRedis());
   assert.deepEqual([await go(), await go(), await go()], [true, true, false]);
   assert.equal([...ttl.values()][0], 2 * 24 * 3600);
+});
+
+test('requests never end with a reply, which Google refuses', () => {
+  const out = boundAiRequest({ contents: [msg('user', 'hi'), msg('model', 'hello')] })!.contents;
+  assert.deepEqual(out, [msg('user', 'hi')]);
 });
