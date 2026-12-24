@@ -87,7 +87,7 @@ export default function SettingsModal({
             <div className="flex justify-between items-center mb-6">
               <h2 id="settings-modal-title" className="text-xl font-medium">{t('settings')}</h2>
               <button
-                onClick={() => setShowSettings(false)}
+aria-label="Close settings"                 onClick={() => setShowSettings(false)}
                 className="p-2.5 rounded-full hover:bg-black/5 active:bg-black/10 min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
@@ -115,7 +115,7 @@ export default function SettingsModal({
                     {t('addressAsSave')}
                   </button>
                 </div>
-                <p className="text-[11px] text-brand-sage italic">{t('addressAsHelp')}</p>
+                <p className="text-xs text-brand-sage">{t('addressAsHelp')}</p>
               </div>
 
               <div className="border-t border-brand-clay/10" />
@@ -127,16 +127,13 @@ export default function SettingsModal({
                   <span className="text-sm font-medium">{t('darkMode')}</span>
                 </div>
                 <button
-                  onClick={() => setDarkMode(!darkMode)}
+role="switch" aria-checked={darkMode} aria-label="Dark mode"                   onClick={() => setDarkMode(!darkMode)}
                   className={cn(
                     "w-12 h-7 rounded-full transition-colors relative",
                     darkMode ? "bg-brand-lavender" : "bg-brand-sage/20"
                   )}
                 >
-                  <motion.div
-                    animate={{ x: darkMode ? 22 : 2 }}
-                    className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm"
-                  />
+                  <span className={cn("absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm transition-[left]", darkMode ? "left-6" : "left-1")} />
                 </button>
               </div>
 
@@ -147,20 +144,17 @@ export default function SettingsModal({
                     {notificationsOn ? <Bell className="w-4 h-4 text-brand-clay" /> : <BellOff className="w-4 h-4 text-brand-sage" />}
                     <div>
                       <span className="text-sm font-medium">{t('notifications')}</span>
-                      <p className="text-[10px] text-brand-sage">{t('notificationsDesc')}</p>
+                      <p className="text-xs text-brand-sage">{t('notificationsDesc')}</p>
                     </div>
                   </div>
                   <button
-                    onClick={handleToggleNotifications}
+role="switch" aria-checked={notificationsOn} aria-label="Reminders"                     onClick={handleToggleNotifications}
                     className={cn(
                       "w-12 h-7 rounded-full transition-colors relative shrink-0",
                       notificationsOn ? "bg-brand-clay" : "bg-brand-sage/20"
                     )}
                   >
-                    <motion.div
-                      animate={{ x: notificationsOn ? 22 : 2 }}
-                      className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm"
-                    />
+                    <span className={cn("absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm transition-[left]", notificationsOn ? "left-6" : "left-1")} />
                   </button>
                 </div>
               )}
@@ -175,7 +169,7 @@ export default function SettingsModal({
                 <Download className="w-4 h-4 text-brand-sage" />
                 <div className="text-left">
                   <span className="text-sm font-medium">{t('exportData')}</span>
-                  <p className="text-[10px] text-brand-sage">{t('exportDesc')}</p>
+                  <p className="text-xs text-brand-sage">{t('exportDesc')}</p>
                 </div>
               </button>
 
@@ -187,7 +181,7 @@ export default function SettingsModal({
                 <Upload className="w-4 h-4 text-brand-sage" />
                 <div className="text-left">
                   <span className="text-sm font-medium">{t('importData')}</span>
-                  <p className="text-[10px] text-brand-sage">{t('importDesc')}</p>
+                  <p className="text-xs text-brand-sage">{t('importDesc')}</p>
                 </div>
               </button>
               <input ref={importFileRef} type="file" accept=".json" onChange={handleImportData} className="hidden" />
@@ -200,7 +194,7 @@ export default function SettingsModal({
                   <Users className="w-4 h-4 text-brand-sage" />
                   <div>
                     <span className="text-sm font-medium">{t('trustedContacts')}</span>
-                    <p className="text-[10px] text-brand-sage">{t('trustedContactsDesc')}</p>
+                    <p className="text-xs text-brand-sage">{t('trustedContactsDesc')}</p>
                   </div>
                 </div>
 
@@ -230,7 +224,7 @@ export default function SettingsModal({
                 )}
 
                 {trustedContacts.length >= 3 && (
-                  <p className="text-[10px] text-brand-sage italic">{t('maxContacts')}</p>
+                  <p className="text-xs text-brand-sage">{t('maxContacts')}</p>
                 )}
 
                 {showAddContact && (
@@ -285,7 +279,7 @@ export default function SettingsModal({
                 <RotateCcw className="w-4 h-4 text-red-400" />
                 <div className="text-left">
                   <span className="text-sm font-medium text-red-500">{t('resetApp')}</span>
-                  <p className="text-[10px] text-brand-sage">{t('resetDesc')}</p>
+                  <p className="text-xs text-brand-sage">{t('resetDesc')}</p>
                 </div>
               </button>
 
@@ -301,7 +295,7 @@ export default function SettingsModal({
                 <Trash2 className="w-4 h-4 text-red-400" />
                 <div className="text-left">
                   <span className="text-sm font-medium text-red-500">Delete my data</span>
-                  <p className="text-[10px] text-brand-sage">Erase everything — on this device and on our servers</p>
+                  <p className="text-xs text-brand-sage">Erase everything — on this device and on our servers</p>
                 </div>
               </button>
 
@@ -313,8 +307,8 @@ export default function SettingsModal({
                   <AlertCircle className="w-4 h-4 text-brand-clay" />
                   {t('disclaimer')}
                 </h3>
-                <p className="text-[11px] text-brand-sage leading-relaxed">{t('disclaimerText')}</p>
-                <a href="/privacy" className="inline-block text-[11px] text-brand-clay underline underline-offset-2 py-1">
+                <p className="text-xs text-brand-sage leading-relaxed">{t('disclaimerText')}</p>
+                <a href="/privacy" className="inline-block text-xs text-brand-clay underline underline-offset-2 py-1">
                   Read our privacy policy
                 </a>
               </div>
@@ -332,10 +326,10 @@ export default function SettingsModal({
                     className="w-full py-3 bg-brand-lavender/15 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[44px]"
                   >
                     📲 Install Sahej on this device
-                    <span className="block text-[10px] text-brand-sage font-normal mt-0.5">Works offline · opens instantly · no app store needed</span>
+                    <span className="block text-xs text-brand-sage font-normal mt-0.5">Works offline · opens instantly · no app store needed</span>
                   </button>
                   {showInstallSteps && (
-                    <p className="text-[11px] text-brand-sage bg-white/40 dark:bg-white/5 rounded-xl p-3 leading-relaxed">
+                    <p className="text-xs text-brand-sage bg-white/40 dark:bg-white/5 rounded-xl p-3 leading-relaxed">
                       {install.isIOS
                         ? 'In Safari: tap the Share button (the square with an arrow), then choose "Add to Home Screen", then Add.'
                         : 'In your browser\'s menu, look for "Install app" or "Add to Home Screen". In Chrome and Edge it\'s also the install icon at the right end of the address bar.'}
@@ -350,7 +344,7 @@ export default function SettingsModal({
                 className="w-full py-3 bg-brand-sage/15 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[44px]"
               >
                 💛 Emotional Check-in
-                <span className="block text-[10px] text-brand-sage font-normal mt-0.5">10 questions used by doctors worldwide · 2 minutes</span>
+                <span className="block text-xs text-brand-sage font-normal mt-0.5">10 questions used by doctors worldwide · 2 minutes</span>
               </button>
 
               {/* Print OB report — clinically-shaped summary for doctor visits */}
@@ -359,7 +353,7 @@ export default function SettingsModal({
                 className="w-full py-3 bg-brand-clay/10 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[44px]"
               >
                 📄 Take to your OB
-                <span className="block text-[10px] text-brand-sage font-normal mt-0.5">Print or save a PDF summary of the last 30 days for your doctor</span>
+                <span className="block text-xs text-brand-sage font-normal mt-0.5">Print or save a PDF summary of the last 30 days for your doctor</span>
               </button>
 
               {/* Share with family — disabled when offline since link creation hits our API.
@@ -368,10 +362,10 @@ export default function SettingsModal({
               <button
                 onClick={() => { setShowSettings(false); onShareWithFamily(); }}
                 disabled={!online}
-                className="w-full py-3 bg-brand-rose/15 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3 bg-brand-clay/10 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 🤝 Share with Family
-                <span className="block text-[10px] text-brand-sage font-normal mt-0.5">
+                <span className="block text-xs text-brand-sage font-normal mt-0.5">
                   {online
                     ? "Let them see how you've been, without an app install"
                     : 'Offline — reconnect to create a share link'}
@@ -381,7 +375,7 @@ export default function SettingsModal({
               {/* Feedback */}
               <button
                 onClick={() => { setShowSettings(false); onShowFeedback(); }}
-                className="w-full py-3 bg-brand-gold/15 text-brand-clay rounded-2xl text-sm font-medium press-effect min-h-[44px]"
+                className="w-full py-3 bg-lamp/20 text-brand-clay rounded-2xl text-sm font-medium press-effect min-h-[44px]"
               >
                 💬 Share Your Experience
               </button>
@@ -391,7 +385,7 @@ export default function SettingsModal({
                 <p className="text-sm font-serif font-medium text-brand-ink">{t('appName')}</p>
                 <p
                   onClick={handleVersionTap}
-                  className="text-[10px] text-brand-sage cursor-default select-none"
+                  className="text-xs text-brand-sage cursor-default select-none"
                 >
                   v1.4.0 &middot; Made with love for every mama
                 </p>

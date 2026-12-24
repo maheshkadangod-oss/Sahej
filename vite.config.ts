@@ -1,12 +1,71 @@
+import { createRequire } from 'node:module';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { build as esbuild } from 'esbuild';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * Puts the Welcome screen into index.html as plain HTML, from the same component the app uses.
+ * It paints at once on slow phones, and Google and AI crawlers (which run no JavaScript) can read it.
+ */
+function prerenderWelcome(): Plugin {
+  return {
+    name: 'prerender-welcome',
+    apply: 'build',
+    async transformIndexHtml(html) {
+      const out = await esbuild({
+        stdin: {
+          contents: `
+            import { createElement } from 'react';
+            import { renderToStaticMarkup } from 'react-dom/server';
+            import Welcome from './src/components/WelcomeScreen';
+            const no = () => {};
+            export default renderToStaticMarkup(createElement(Welcome, {
+              welcomeName: '', setWelcomeName: no, welcomeAddressAs: '', setWelcomeAddressAs: no,
+              welcomeBabyName: '', setWelcomeBabyName: no, welcomeBabyBirth: '', setWelcomeBabyBirth: no,
+              welcomeEmail: '', setWelcomeEmail: no, onGetStarted: no,
+            }));`,
+          resolveDir: process.cwd(),
+          loader: 'tsx',
+        },
+        bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', logLevel: 'error',
+      });
+      const mod = { exports: {} as { default?: string } };
+      new Function('module', 'exports', 'require', out.outputFiles[0].text)(mod, mod.exports, createRequire(import.meta.url));
+      return html.replace('<div id="root"></div>', () => `<div id="root">${mod.exports.default}</div>`);
+    },
+  };
+}
+
+/** One request instead of two before the first paint: styles go in the page, both fonts are asked for early. */
+function inlineStyles(): Plugin {
+  return {
+    name: 'inline-styles',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const files = Object.values(bundle ?? {});
+        const fonts = files.filter(f => f.fileName.endsWith('.woff2')).map(f => `<link rel="preload" as="font" type="font/woff2" href="/${f.fileName}" crossorigin />`);
+        return html
+          .replace(/<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/, (tag, name) => {
+            const css = files.find(f => f.fileName === name);
+            return css?.type === 'asset' ? `${fonts.join('')}<style>${css.source}</style>` : tag;
+          })
+          // The first screen is already in the page, so the app code can wait its turn.
+          .replace('<script type="module"', '<script type="module" fetchpriority="low"');
+      },
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    prerenderWelcome(),
+    inlineStyles(),
     VitePWA({
       // autoUpdate: new SW takes over on next visit; no "update available" prompt required.
       // For a postpartum app used erratically, silent updates are the right default — we never
@@ -32,25 +91,6 @@ export default defineConfig({
         // Clean up caches from old SW versions automatically.
         cleanupOutdatedCaches: true,
         runtimeCaching: [
-          {
-            // Google Fonts stylesheets — small, refresh weekly in background.
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'google-fonts-css',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 7 },
-            },
-          },
-          {
-            // Google Fonts woff2 binaries — large, rarely change, cache 1 year.
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
           {
             // AI calls — never cache. Privacy (each response is personal) + freshness.
             urlPattern: /\/api\/gemini/,
@@ -81,8 +121,8 @@ export default defineConfig({
         // Prefer a real window on desktop installs; fall back to standalone.
         display_override: ['standalone', 'minimal-ui'],
         orientation: 'portrait',
-        background_color: '#FDF8F4',
-        theme_color: '#FDF8F4',
+        background_color: '#EFF3EE',
+        theme_color: '#EFF3EE',
         categories: ['health', 'medical', 'lifestyle'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

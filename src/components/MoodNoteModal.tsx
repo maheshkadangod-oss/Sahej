@@ -1,3 +1,4 @@
+import MoodFace from './MoodFace';
 import { motion, AnimatePresence } from 'motion/react';
 import { t } from '../strings';
 
@@ -36,7 +37,7 @@ export default function MoodNoteModal({
           >
             <div className="text-center mb-4">
               <span className="text-4xl" aria-hidden="true">
-                {pendingMoodLevel === 1 ? '😔' : pendingMoodLevel === 2 ? '😕' : pendingMoodLevel === 3 ? '😐' : pendingMoodLevel === 4 ? '🙂' : '✨'}
+                <MoodFace level={pendingMoodLevel ?? 3} className="w-10 h-10 text-brand-clay" />
               </span>
               <h3 id="mood-note-title" className="text-lg font-medium mt-2">{pendingMoodLevel ? moodLabel(pendingMoodLevel) : ''}</h3>
             </div>

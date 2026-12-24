@@ -1,3 +1,4 @@
+import MoodFace from './MoodFace';
 import { useEffect, useState } from 'react';
 import { Heart, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -5,7 +6,6 @@ import { format } from 'date-fns';
 import { fetchSharedSummary, type SharedMoodSummary } from '../services/adminApi';
 
 const moodLabels = ['', 'Very Low', 'Low', 'Neutral', 'Good', 'Great'];
-const moodEmojis = ['', '😔', '😕', '😐', '🙂', '✨'];
 
 function trendIcon(trend: string) {
   if (trend === 'up') return <TrendingUp className="w-4 h-4 text-green-500" />;
@@ -47,8 +47,8 @@ export default function ShareView({ token }: { token: string }) {
   if (error || !data) {
     return (
       <div className="min-h-screen min-h-[100dvh] flex flex-col items-center justify-center bg-brand-cream px-6 text-center">
-        <div className="w-16 h-16 bg-brand-rose/20 rounded-full flex items-center justify-center mb-6">
-          <Heart className="w-8 h-8 text-brand-rose" />
+        <div className="w-16 h-16 bg-brand-clay/20 rounded-full flex items-center justify-center mb-6">
+          <Heart className="w-8 h-8 text-brand-clay" />
         </div>
         <h1 className="text-2xl font-serif mb-3">Link not found</h1>
         <p className="text-brand-sage max-w-sm">{error || 'This share link may have expired. Share links are active for 30 days.'}</p>
@@ -62,15 +62,13 @@ export default function ShareView({ token }: { token: string }) {
 
   return (
     <div className="min-h-screen min-h-[100dvh] flex flex-col max-w-md mx-auto bg-brand-cream relative overflow-hidden">
-      <div className="absolute top-[-10%] right-[-10%] w-72 h-72 bg-brand-rose/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-[-5%] left-[-5%] w-56 h-56 bg-brand-sage/10 rounded-full blur-3xl pointer-events-none" />
 
       <header className="px-6 pt-10 pb-4 z-10">
-        <div className="w-12 h-12 bg-brand-rose/20 rounded-full flex items-center justify-center mb-4">
-          <Heart className="w-6 h-6 text-brand-rose" />
+        <div className="w-12 h-12 bg-brand-clay/20 rounded-full flex items-center justify-center mb-4">
+          <Heart className="w-6 h-6 text-brand-clay" />
         </div>
         <h1 className="text-2xl font-serif text-brand-ink mb-1">A note from {displayName}</h1>
-        <p className="text-sm text-brand-sage italic">A gentle snapshot of how she has been.</p>
+        <p className="text-sm text-brand-sage">A gentle snapshot of how she has been.</p>
       </header>
 
       <main className="flex-1 overflow-y-auto px-6 pb-10 z-10 space-y-5">
@@ -92,15 +90,15 @@ export default function ShareView({ token }: { token: string }) {
               <p className="text-3xl font-serif text-brand-clay">
                 {avgMood !== null ? avgMood.toFixed(1) : '—'}
               </p>
-              <p className="text-[11px] text-brand-sage uppercase tracking-wide mt-1">Average Mood</p>
+              <p className="text-xs text-brand-sage mt-1">Average Mood</p>
             </div>
             <div className="bg-white/50 rounded-2xl p-4 text-center">
               <p className="text-3xl font-serif text-brand-clay">{streak}</p>
-              <p className="text-[11px] text-brand-sage uppercase tracking-wide mt-1">Day Streak</p>
+              <p className="text-xs text-brand-sage mt-1">Day Streak</p>
             </div>
           </div>
 
-          <p className="text-sm text-brand-ink/80 leading-relaxed italic">{trendMessage(trend, avgMood)}</p>
+          <p className="text-sm text-brand-ink/80 leading-relaxed">{trendMessage(trend, avgMood)}</p>
         </motion.section>
 
         {weekMoods.length > 0 && (
@@ -114,10 +112,10 @@ export default function ShareView({ token }: { token: string }) {
             <div className="space-y-2">
               {weekMoods.map((m, i) => (
                 <div key={i} className="flex items-center gap-3 bg-white/40 rounded-2xl p-3">
-                  <span className="text-2xl">{moodEmojis[m.level] || '·'}</span>
+                  <MoodFace level={m.level} className="w-8 h-8 text-brand-clay" />
                   <div className="flex-1">
                     <p className="text-sm font-medium">{moodLabels[m.level] || '—'}</p>
-                    <p className="text-[11px] text-brand-sage">{m.date}</p>
+                    <p className="text-xs text-brand-sage">{m.date}</p>
                   </div>
                 </div>
               ))}
@@ -129,7 +127,7 @@ export default function ShareView({ token }: { token: string }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-brand-rose/10 rounded-3xl p-6 text-center"
+          className="bg-brand-clay/10 rounded-3xl p-6 text-center"
         >
           <p className="text-sm text-brand-ink/80 leading-relaxed">
             Your presence and patience are the most important thing right now.
@@ -137,7 +135,7 @@ export default function ShareView({ token }: { token: string }) {
           </p>
         </motion.section>
 
-        <p className="text-center text-[11px] text-brand-sage mt-6">
+        <p className="text-center text-xs text-brand-sage mt-6">
           Shared on {format(data.createdAt, 'MMM d, yyyy')} · Link expires in 30 days
         </p>
       </main>

@@ -53,7 +53,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
             <button
               onClick={closeResetActivity}
               aria-label="Close activity"
-              className="absolute top-4 right-4 p-2 text-brand-sage/60 hover:text-brand-sage z-10 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="absolute top-4 right-4 p-2 text-brand-sage hover:text-brand-sage z-10 min-w-[44px] min-h-[44px] flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
@@ -142,7 +142,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                   {done ? (
                     <div className="space-y-4">
                       <p className="text-4xl">🫶</p>
-                      <p className="text-sm text-brand-ink/80 italic">"{t('heart_affirmation')}"</p>
+                      <p className="text-sm text-brand-ink/80">"{t('heart_affirmation')}"</p>
                       <button onClick={completeActivity} className="w-full py-3 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-2xl text-sm font-medium press-effect min-h-[44px]">{t('done')}</button>
                     </div>
                   ) : (
@@ -202,7 +202,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                 <div className="text-center space-y-6">
                   <div className="text-3xl">🌼</div>
                   <h3 className="text-lg font-serif font-medium">{t('reset_gratitudeReset')}</h3>
-                  <p className="text-sm text-brand-ink/70 italic">{t('gratitude_prompt')}</p>
+                  <p className="text-sm text-brand-ink/70">{t('gratitude_prompt')}</p>
                   <div className="space-y-3 text-left">
                     {[0, 1, 2].map(i => (
                       <input
@@ -211,7 +211,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                         placeholder={`${i + 1}. ${t('gratitude_example')}`}
                         value={resetGratitudeInputs[i]}
                         onChange={(e) => { const n = [...resetGratitudeInputs]; n[i] = e.target.value; setResetGratitudeInputs(n); }}
-                        className="w-full bg-white/40 border border-brand-gold/15 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/20 placeholder:text-brand-sage/40"
+                        className="w-full bg-white/40 border border-lamp/50 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/20 placeholder:text-brand-sage"
                       />
                     ))}
                   </div>
@@ -255,7 +255,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                       <motion.div key={resetStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
                         <p className="text-5xl">{bodyParts[resetStep].emoji}</p>
                         <p className="text-sm text-brand-ink/80">{t('bodyScan_notice')} <strong>{bodyParts[resetStep].name}</strong></p>
-                        <p className="text-xs text-brand-sage italic">{t('bodyScan_relax')}</p>
+                        <p className="text-xs text-brand-sage">{t('bodyScan_relax')}</p>
                       </motion.div>
                       <button onClick={nextResetStep} className="w-full py-3 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-2xl text-sm font-medium press-effect min-h-[44px]">{t('next')}</button>
                     </div>
@@ -378,13 +378,13 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                   <h3 className="text-lg font-serif font-medium">{t('reset_kindSentence')}</h3>
                   {resetStep === 0 ? (
                     <div className="space-y-4">
-                      <p className="text-sm text-brand-ink/70 italic">{t('kind_prompt')}</p>
+                      <p className="text-sm text-brand-ink/70">{t('kind_prompt')}</p>
                       <textarea
                         value={kindSentenceInput}
                         onChange={(e) => setKindSentenceInput(e.target.value)}
                         placeholder={t('kind_placeholder')}
                         rows={3}
-                        className="w-full bg-white/40 border border-brand-rose/15 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-rose/20 placeholder:text-brand-sage/40 resize-none"
+                        className="w-full bg-white/40 border border-brand-ink/12 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-clay/20 placeholder:text-brand-sage resize-none"
                       />
                       <button
                         onClick={nextResetStep}
@@ -394,8 +394,8 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                     </div>
                   ) : (
                     <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4">
-                      <div className="bg-brand-rose/10 border border-brand-rose/20 rounded-2xl p-5">
-                        <p className="text-sm text-brand-ink/80 italic leading-relaxed">"{kindSentenceInput}"</p>
+                      <div className="bg-brand-clay/10 border border-brand-ink/12 rounded-2xl p-5">
+                        <p className="text-sm text-brand-ink/80 leading-relaxed">"{kindSentenceInput}"</p>
                       </div>
                       <p className="text-xs text-brand-sage">{t('kind_remember')}</p>
                       <button onClick={completeActivity} className="w-full py-3 bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 rounded-2xl text-sm font-medium press-effect min-h-[44px]">{t('done')}</button>
@@ -519,7 +519,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                     <div className="space-y-4">
                       <motion.div key={resetStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
                         <p className="text-4xl">{targets.find(tg => tg.id === lovingKindnessTarget)?.emoji || '🤗'}</p>
-                        <p className="text-sm text-brand-ink/80 italic leading-relaxed">
+                        <p className="text-sm text-brand-ink/80 leading-relaxed">
                           "{t(`lk_phrase${resetStep}`)}"
                         </p>
                       </motion.div>
@@ -548,13 +548,13 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                   <h3 className="text-lg font-serif font-medium">{t('reset_worryBox')}</h3>
                   {resetStep === 0 ? (
                     <div className="space-y-4">
-                      <p className="text-sm text-brand-ink/70 italic">{t('worry_prompt')}</p>
+                      <p className="text-sm text-brand-ink/70">{t('worry_prompt')}</p>
                       <textarea
                         value={worryInput}
                         onChange={(e) => setWorryInput(e.target.value)}
                         placeholder={t('worry_placeholder')}
                         rows={3}
-                        className="w-full bg-white/40 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 placeholder:text-brand-sage/40 resize-none"
+                        className="w-full bg-white/40 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 placeholder:text-brand-sage resize-none"
                       />
                       <button
                         onClick={nextResetStep}
@@ -573,7 +573,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
                       <p className="text-4xl">✨</p>
                       <p className="text-sm text-brand-ink/80">{t('worry_done')}</p>
-                      <p className="text-xs text-brand-sage italic">{t('worry_remember')}</p>
+                      <p className="text-xs text-brand-sage">{t('worry_remember')}</p>
                       <button onClick={completeActivity} className="w-full py-3 bg-slate-100 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 rounded-2xl text-sm font-medium press-effect min-h-[44px]">{t('done')}</button>
                     </motion.div>
                   )}
@@ -604,7 +604,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                       <motion.div key={resetStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
                         <p className="text-5xl">{steps[resetStep].emoji}</p>
                         <p className="text-sm font-medium text-brand-ink">{steps[resetStep].text}</p>
-                        <p className="text-xs text-brand-ink/60 italic leading-relaxed">{steps[resetStep].desc}</p>
+                        <p className="text-xs text-brand-ink/75 leading-relaxed">{steps[resetStep].desc}</p>
                       </motion.div>
                       {resetTimer > 0 && <p className="text-2xl font-serif font-semibold text-violet-400">{resetTimer}s</p>}
                       <button
@@ -663,13 +663,13 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                   <h3 className="text-lg font-serif font-medium">{t('reset_gratitudeLetter')}</h3>
                   {resetStep === 0 ? (
                     <div className="space-y-4">
-                      <p className="text-sm text-brand-ink/70 italic">{t('gletter_prompt')}</p>
+                      <p className="text-sm text-brand-ink/70">{t('gletter_prompt')}</p>
                       <textarea
                         value={gratitudeLetterInput}
                         onChange={(e) => setGratitudeLetterInput(e.target.value)}
                         placeholder={t('gletter_placeholder')}
                         rows={4}
-                        className="w-full bg-white/40 border border-fuchsia-200 dark:border-fuchsia-800 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-200 placeholder:text-brand-sage/40 resize-none"
+                        className="w-full bg-white/40 border border-fuchsia-200 dark:border-fuchsia-800 rounded-xl py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-200 placeholder:text-brand-sage resize-none"
                       />
                       <button
                         onClick={nextResetStep}
@@ -680,7 +680,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                   ) : (
                     <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4">
                       <div className="bg-fuchsia-50 dark:bg-fuchsia-900/20 border border-fuchsia-200 dark:border-fuchsia-800 rounded-2xl p-5">
-                        <p className="text-sm text-brand-ink/80 italic leading-relaxed">"{gratitudeLetterInput}"</p>
+                        <p className="text-sm text-brand-ink/80 leading-relaxed">"{gratitudeLetterInput}"</p>
                       </div>
                       <p className="text-xs text-brand-sage">{t('gletter_remember')}</p>
                       <button onClick={() => {
@@ -688,7 +688,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
                         completeActivity();
                         showToast(t('gletter_saved'));
                       }} className="w-full py-3 bg-fuchsia-100 dark:bg-fuchsia-900/30 text-fuchsia-700 dark:text-fuchsia-300 rounded-2xl text-sm font-medium press-effect min-h-[44px]">{t('gletter_saveToVault')}</button>
-                      <button onClick={completeActivity} className="text-xs text-brand-sage/60 underline">{t('done')}</button>
+                      <button onClick={completeActivity} className="text-xs text-brand-sage underline">{t('done')}</button>
                     </motion.div>
                   )}
                 </div>

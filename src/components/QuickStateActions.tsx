@@ -32,8 +32,8 @@ function BreathingCircle({ durationSec = 60 }: { durationSec?: number }) {
       >
         <div className="w-20 h-20 rounded-full bg-brand-rose/50 dark:bg-brand-rose/40" />
       </motion.div>
-      <p className="text-sm text-brand-sage italic mb-2">{phase === 'in' ? 'Breathe in…' : 'Breathe out…'}</p>
-      {remaining > 0 && <p className="text-[11px] text-brand-sage/60">{remaining}s</p>}
+      <p className="text-sm text-brand-sage mb-2">{phase === 'in' ? 'Breathe in…' : 'Breathe out…'}</p>
+      {remaining > 0 && <p className="text-xs text-brand-sage">{remaining}s</p>}
     </div>
   );
 }
@@ -48,7 +48,7 @@ function EyesClosedCountdown({ durationSec = 30 }: { durationSec?: number }) {
   return (
     <div className="flex flex-col items-center justify-center py-10">
       <p className="text-5xl font-serif text-brand-clay mb-3">{done ? '🌱' : remaining}</p>
-      <p className="text-sm text-brand-sage italic text-center px-6">
+      <p className="text-sm text-brand-sage text-center px-6">
         {done ? "Welcome back. You rested." : "Eyes closed. Hand on belly. You're safe."}
       </p>
     </div>
@@ -91,18 +91,18 @@ function Grounding() {
         className="py-6 px-4 text-center space-y-3"
       >
         <p className="text-3xl">🌿</p>
-        <p className="text-base text-brand-ink/85 dark:text-brand-cream/85 leading-relaxed">
+        <p className="text-base text-brand-ink/85 leading-relaxed">
           You named what's around you. Your senses are here. You are here.
         </p>
-        <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-4 space-y-1.5 text-sm text-brand-ink/75 dark:text-brand-cream/75 text-left">
+        <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-4 space-y-1.5 text-sm text-brand-ink/75 text-left">
           {steps.map((s, idx) => (
             <div key={idx} className="flex items-start gap-2">
               <span className="text-base">{s.sense}</span>
-              <span className="flex-1 italic">"{entries[idx]}"</span>
+              <span className="flex-1">"{entries[idx]}"</span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-brand-sage italic">That's grounding. That's enough.</p>
+        <p className="text-xs text-brand-sage">That's grounding. That's enough.</p>
       </motion.div>
     );
   }
@@ -119,9 +119,9 @@ function Grounding() {
         >
           <div className="text-center mb-4">
             <p className="text-4xl mb-2">{steps[i].sense}</p>
-            <p className="text-xs uppercase tracking-wide text-brand-sage font-medium">{steps[i].label}</p>
+            <p className="text-xs text-brand-sage font-medium">{steps[i].label}</p>
           </div>
-          <p className="text-base text-brand-ink/85 dark:text-brand-cream/85 leading-relaxed text-center mb-4">
+          <p className="text-base text-brand-ink/85 leading-relaxed text-center mb-4">
             {steps[i].prompt}
           </p>
           <input
@@ -170,10 +170,10 @@ function RelatableQuote({ dayOfYear }: { dayOfYear: number }) {
   }, [dayOfYear]);
   return (
     <div className="py-6 px-2">
-      <p className="text-base text-brand-ink/85 dark:text-brand-cream/85 leading-relaxed italic text-center">
+      <p className="text-base text-brand-ink/85 leading-relaxed text-center">
         "{quote}"
       </p>
-      <p className="text-[11px] text-brand-sage text-center mt-4">— Another mother, somewhere, today.</p>
+      <p className="text-xs text-brand-sage text-center mt-4">— Another mother, somewhere, today.</p>
     </div>
   );
 }
@@ -189,7 +189,7 @@ function SafetyPause({ durationSec = 60 }: { durationSec?: number }) {
       <div className="w-16 h-16 bg-brand-rose/20 rounded-full flex items-center justify-center mb-4">
         <span className="text-3xl">🛏️</span>
       </div>
-      <p className="text-sm text-brand-ink/80 dark:text-brand-cream/80 text-center leading-relaxed mb-4">
+      <p className="text-sm text-brand-ink/80 text-center leading-relaxed mb-4">
         Put baby somewhere safe. A crib, bassinet, or a blanket on the floor is fine.
         Step one foot away. Take a breath. You did not fail — you paused. That's strong.
       </p>
@@ -201,7 +201,7 @@ function SafetyPause({ durationSec = 60 }: { durationSec?: number }) {
 function ReassurancePanel({ body }: { body: string }) {
   return (
     <div className="py-8 px-4">
-      <p className="text-base text-brand-ink/85 dark:text-brand-cream/85 leading-relaxed text-center">
+      <p className="text-base text-brand-ink/85 leading-relaxed text-center">
         {body}
       </p>
     </div>
@@ -222,7 +222,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
     <section className="glass-card rounded-3xl p-5 space-y-4">
       <div>
         <h3 className="text-lg font-medium">{t('feelingStuckTitle')}</h3>
-        <p className="text-[11px] text-brand-sage italic">{t('feelingStuckSub')}</p>
+        <p className="text-xs text-brand-sage">{t('feelingStuckSub')}</p>
       </div>
 
       <motion.div
@@ -245,7 +245,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 350, damping: 20 }}
             onClick={() => setActive(s)}
-            className="flex items-center gap-2 px-3 py-3 bg-white/60 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-brand-clay/15 rounded-2xl text-left text-[13px] text-brand-ink dark:text-brand-cream min-h-[48px] press-effect"
+            className="flex items-center gap-2 px-3 py-3 bg-white/60 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-brand-clay/15 rounded-2xl text-left text-xs text-brand-ink min-h-[48px] press-effect"
           >
             <span className="text-lg shrink-0">{s.emoji}</span>
             <span className="flex-1 leading-tight">{s.label}</span>
@@ -259,7 +259,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-brand-ink/70 backdrop-blur-sm flex items-end sm:items-center justify-center"
+            className="fixed inset-0 z-50 bg-night/70 flex items-end sm:items-center justify-center"
             onClick={(e) => { if (e.target === e.currentTarget) close(); }}
           >
             <motion.div
@@ -267,7 +267,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: 'spring', damping: 24 }}
-              className="w-full sm:max-w-md bg-brand-cream dark:bg-brand-ink rounded-t-3xl sm:rounded-3xl p-6 m-0 sm:m-4 max-h-[85vh] overflow-y-auto"
+              className="w-full sm:max-w-md bg-brand-cream rounded-t-3xl sm:rounded-3xl p-6 m-0 sm:m-4 max-h-[85vh] overflow-y-auto"
             >
               <div className="flex items-start justify-between mb-2">
                 <div>
@@ -284,7 +284,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
               </div>
 
               {active.body && active.kind !== 'reassurance' && active.kind !== 'safety' && (
-                <p className="text-sm text-brand-sage italic leading-relaxed mb-4">{active.body}</p>
+                <p className="text-sm text-brand-sage leading-relaxed mb-4">{active.body}</p>
               )}
 
               {active.kind === 'breathing' && <BreathingCircle durationSec={active.durationSec} />}
@@ -296,7 +296,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
 
               <button
                 onClick={close}
-                className="w-full mt-4 py-3 bg-brand-rose/15 text-brand-rose rounded-2xl text-sm font-medium min-h-[48px] press-effect"
+                className="w-full mt-4 py-3 bg-brand-clay text-white rounded-full text-sm font-semibold min-h-[52px] press-effect"
               >
                 {t('doneAction')}
               </button>

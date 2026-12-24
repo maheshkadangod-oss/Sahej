@@ -6,30 +6,28 @@ import type { Tab } from '../types';
 interface SidebarProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
-  moodsCount: number;
-  memoriesCount: number;
   babyAlertCount?: number;
   onOpenSettings: () => void;
 }
 
 // Desktop-only vertical navigation. On mobile the BottomNav is used instead.
 export default function Sidebar({
-  activeTab, setActiveTab, moodsCount, memoriesCount, babyAlertCount, onOpenSettings,
+  activeTab, setActiveTab, babyAlertCount, onOpenSettings,
 }: SidebarProps) {
   const items: { tab: Tab; icon: typeof Heart; label: string; badge?: number }[] = [
     { tab: 'home', icon: Heart, label: t('home') },
-    { tab: 'mood', icon: Calendar, label: t('mood'), badge: moodsCount },
+    { tab: 'mood', icon: Calendar, label: t('mood') },
     { tab: 'baby', icon: Baby, label: t('baby'), badge: babyAlertCount },
-    { tab: 'memory', icon: Brain, label: t('vault'), badge: memoriesCount },
+    { tab: 'memory', icon: Brain, label: t('vault') },
     { tab: 'chat', icon: MessageCircle, label: t('asha') },
     { tab: 'help', icon: BookOpen, label: t('help') },
   ];
 
   return (
-    <aside className="hidden lg:flex lg:flex-col w-60 shrink-0 h-[100dvh] sticky top-0 px-4 py-8 border-r border-brand-clay/10">
+    <aside className="hidden lg:flex lg:flex-col w-60 shrink-0 h-[100dvh] sticky top-0 px-4 py-8 border-r border-brand-ink/10 bg-brand-surface">
       <div className="px-3 mb-8">
-        <h1 className="text-3xl font-serif font-semibold text-brand-ink leading-none">{t('appName')}</h1>
-        <p className="text-brand-sage text-xs italic mt-1.5">{t('tagline')}</p>
+        <p className="text-3xl font-serif text-brand-ink leading-none">{t('appName')}</p>
+        <p className="text-brand-sage text-xs mt-1.5">{t('tagline')}</p>
       </div>
 
       <nav className="flex flex-col gap-1 flex-1" aria-label="Main navigation">
@@ -50,8 +48,8 @@ export default function Sidebar({
                 {badge !== undefined && badge > 0 && (
                   <span
                     className={cn(
-                      'absolute -top-1.5 -right-2 text-[8px] font-bold rounded-full min-w-[15px] h-[15px] flex items-center justify-center px-0.5',
-                      active ? 'bg-white text-brand-clay' : 'bg-brand-rose text-white',
+                      'absolute -top-2 -right-2.5 text-[11px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-0.5',
+                      active ? 'bg-brand-surface text-brand-clay' : 'bg-brand-clay text-white',
                     )}
                     aria-label={`${badge} items`}
                   >

@@ -73,7 +73,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
           <Milk className="w-4 h-4 text-brand-clay" /> Feeding
         </h3>
         {lastFeed && (
-          <span className="text-[11px] text-brand-sage">
+          <span className="text-xs text-brand-sage">
             Last fed {formatRelativeTime(lastFeed.timestamp)}
             {feedsToday > 0 && ` · ${feedsToday} today`}
           </span>
@@ -92,7 +92,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
           <button
             onClick={() => quickLog()}
             aria-label="Quick log a feed at this moment"
-            className="flex items-center justify-center gap-2 px-4 py-3.5 bg-brand-rose/15 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[48px]"
+            className="flex items-center justify-center gap-2 px-4 py-3.5 bg-brand-clay/15 text-brand-ink rounded-2xl text-sm font-medium press-effect min-h-[48px]"
           >
             <Plus className="w-4 h-4" /> Quick log
           </button>
@@ -112,7 +112,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
               <p className="font-serif font-semibold text-brand-ink text-5xl leading-none tabular-nums">
                 {formatDuration(elapsedSec)}
               </p>
-              <p className="text-[11px] text-brand-sage mt-1">
+              <p className="text-xs text-brand-sage mt-1">
                 {active.paused ? 'paused' : active.side === 'left' ? 'feeding · left' : active.side === 'right' ? 'feeding · right' : 'feeding'}
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
               )}
               <button
                 onClick={handleStop}
-                className="flex-1 flex items-center justify-center gap-2 py-3 bg-brand-rose text-white rounded-2xl text-sm font-medium press-effect min-h-[44px]"
+                className="flex-1 flex items-center justify-center gap-2 py-3 bg-brand-clay text-white rounded-2xl text-sm font-medium press-effect min-h-[44px]"
               >
                 <Square className="w-4 h-4" /> Stop
               </button>
@@ -192,12 +192,12 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
             <div className="min-w-0">
               <p className="text-sm font-medium text-brand-ink leading-tight">
                 Remind me every {settings.intervalHours}h
-                {intervalRecommended && <span className="text-[10px] text-brand-sage ml-1">(common for newborns)</span>}
+                {intervalRecommended && <span className="text-xs text-brand-sage ml-1">(common for newborns)</span>}
               </p>
               {nextLabel ? (
-                <p className="text-[11px] text-brand-sage mt-0.5">Next feed {nextLabel}</p>
+                <p className="text-xs text-brand-sage mt-0.5">Next feed {nextLabel}</p>
               ) : (
-                <p className="text-[11px] text-brand-sage mt-0.5">
+                <p className="text-xs text-brand-sage mt-0.5">
                   {settings.intervalEnabled ? 'Log a feed to start the countdown.' : 'Off — useful in the first 2 months.'}
                 </p>
               )}
@@ -211,7 +211,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
               settings.intervalEnabled ? 'bg-brand-clay' : 'bg-brand-sage/30',
             )}
           >
-            <motion.div animate={{ x: settings.intervalEnabled ? 22 : 2 }} className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm" />
+            <span className={cn("absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm transition-[left]", settings.intervalEnabled ? "left-6" : "left-1")} />
             <span className="sr-only">{settings.intervalEnabled ? 'On' : 'Off'}</span>
             {settings.intervalEnabled ? <Bell className="hidden" /> : <BellOff className="hidden" />}
           </button>
@@ -223,7 +223,7 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
                 key={h}
                 onClick={() => setIntervalHours(h)}
                 className={cn(
-                  'text-[11px] px-3 py-1.5 rounded-full font-medium min-h-[32px]',
+                  'text-xs px-3 py-1.5 rounded-full font-medium min-h-[32px]',
                   settings.intervalHours === h ? 'bg-brand-clay text-white' : 'bg-black/5 text-brand-sage',
                 )}
               >
@@ -247,9 +247,9 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
 
       {/* Recent feeds ------------------------------------------------------- */}
       <div className="space-y-1.5">
-        <p className="text-[10px] uppercase tracking-wide text-brand-sage px-1">Recent feeds</p>
+        <p className="text-xs text-brand-sage px-1">Recent feeds</p>
         {feedLog.length === 0 ? (
-          <p className="text-xs text-brand-sage italic px-1">No feeds yet. Start the timer or tap quick log.</p>
+          <p className="text-xs text-brand-sage px-1">No feeds yet. Start the timer or tap quick log.</p>
         ) : (
           <div className="space-y-1.5 max-h-56 overflow-y-auto custom-scrollbar">
             {feedLog.slice(0, 12).map(f => (
@@ -258,10 +258,10 @@ export default function FeedingCard({ feeding }: FeedingCardProps) {
                   <p className="font-medium text-brand-ink">
                     {f.type === 'breast' ? '🤱' : '🍼'} {format(f.timestamp, 'MMM d · h:mm a')}
                     {(() => { const h = new Date(f.timestamp).getHours(); return h >= 22 || h < 6; })() && (
-                      <span className="ml-1 text-[9px] text-brand-lavender">night</span>
+                      <span className="ml-1 text-xs text-brand-lavender">night</span>
                     )}
                   </p>
-                  <p className="text-[10px] text-brand-sage truncate">
+                  <p className="text-xs text-brand-sage truncate">
                     {f.durationSec && `${formatDuration(f.durationSec)} `}
                     {f.breastLeftSec != null && `· L ${formatDuration(f.breastLeftSec)} `}
                     {f.breastRightSec != null && `· R ${formatDuration(f.breastRightSec)} `}
@@ -296,7 +296,7 @@ function SideButton({ active, label, duration, onClick }: { active: boolean; lab
     >
       <div className="flex items-baseline justify-between gap-2">
         <span>{label}</span>
-        <span className="text-[11px] tabular-nums opacity-80">{formatDuration(duration)}</span>
+        <span className="text-xs tabular-nums opacity-80">{formatDuration(duration)}</span>
       </div>
     </button>
   );

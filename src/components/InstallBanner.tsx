@@ -43,7 +43,7 @@ export default function InstallBanner() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-brand-ink leading-tight">Keep Sahej one tap away</p>
-            <p className="text-[11px] text-brand-sage mt-0.5">
+            <p className="text-xs text-brand-sage mt-0.5">
               Install it like an app — works offline, opens instantly, no app store needed.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function InstallBanner() {
         </button>
 
         {showIOSSteps && isIOS && (
-          <div className="mt-3 bg-white/40 dark:bg-white/5 rounded-xl p-3 text-[12px] text-brand-ink/80 space-y-1.5">
+          <div className="mt-3 bg-white/40 dark:bg-white/5 rounded-xl p-3 text-xs text-brand-ink/80 space-y-1.5">
             <p className="flex items-center gap-2">
               <Share className="w-3.5 h-3.5 text-brand-clay shrink-0" />
               1. Tap the <strong>Share</strong> button in Safari's toolbar

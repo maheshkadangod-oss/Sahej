@@ -58,7 +58,7 @@ export default React.memo(function HelpTab({
           <div className="bg-brand-rose/10 border border-brand-rose/20 rounded-2xl p-4 text-center">
             <Shield className="w-6 h-6 text-brand-rose mx-auto mb-2" />
             <p className="text-sm font-medium">{t('emergencyHelp')}</p>
-            <p className="text-xs text-brand-sage italic mt-1">{t('emergencyDesc')}</p>
+            <p className="text-xs text-brand-sage mt-1">{t('emergencyDesc')}</p>
           </div>
           {helplineData.map((country) => (
             <div key={country.code} className="glass-card rounded-2xl overflow-hidden">
@@ -69,7 +69,7 @@ export default React.memo(function HelpTab({
                 <div className="flex items-center gap-3">
                   <span className="text-xl">{country.flag}</span>
                   <span className="text-sm font-medium">{country.country}</span>
-                  <span className="text-[10px] text-brand-sage bg-brand-sage/10 px-2 py-0.5 rounded-full">
+                  <span className="text-xs text-brand-sage bg-brand-sage/10 px-2 py-0.5 rounded-full">
                     {country.helplines.length}
                   </span>
                 </div>
@@ -89,8 +89,8 @@ export default React.memo(function HelpTab({
                       {country.helplines.map((h, idx) => (
                         <div key={idx} className="bg-white/40 rounded-xl p-3">
                           <div className="font-medium text-sm">{h.name}</div>
-                          <p className="text-[11px] text-brand-sage mt-0.5">{h.description}</p>
-                          <p className="text-[10px] text-brand-sage/70 mt-0.5">{h.available}</p>
+                          <p className="text-xs text-brand-sage mt-0.5">{h.description}</p>
+                          <p className="text-xs text-brand-sage mt-0.5">{h.available}</p>
                           <div className="flex gap-2 mt-2">
                             {h.type !== 'text' && (
                               <a
@@ -101,7 +101,7 @@ export default React.memo(function HelpTab({
                                 {t('callNow')}
                               </a>
                             )}
-                            <span className="text-xs text-brand-ink/60 self-center">{h.number}</span>
+                            <span className="text-xs text-brand-ink/75 self-center">{h.number}</span>
                           </div>
                         </div>
                       ))}
@@ -117,7 +117,7 @@ export default React.memo(function HelpTab({
       {/* Baby Growth Milestones */}
       {resourceSubTab === 'growth' && (
         <div className="space-y-3">
-          <p className="text-sm text-brand-sage italic px-1">{t('milestones')}</p>
+          <p className="text-sm text-brand-sage px-1">{t('milestones')}</p>
           {milestones.map((ms) => (
             <div key={ms.month} className="glass-card rounded-2xl overflow-hidden">
               <button
@@ -141,10 +141,10 @@ export default React.memo(function HelpTab({
                       {([
                         { label: 'Physical', items: ms.physical, color: 'text-brand-clay' },
                         { label: 'Cognitive', items: ms.cognitive, color: 'text-brand-sage' },
-                        { label: 'Social', items: ms.social, color: 'text-brand-rose' },
+                        { label: 'Social', items: ms.social, color: 'text-brand-lavender' },
                       ] as const).map(cat => (
                         <div key={cat.label}>
-                          <h4 className={cn("text-xs font-semibold uppercase tracking-wider mb-1.5", cat.color)}>{cat.label}</h4>
+                          <h4 className={cn("text-xs font-semibold   mb-1.5", cat.color)}>{cat.label}</h4>
                           <ul className="space-y-1">
                             {cat.items.map((item, i) => (
                               <li key={i} className="text-xs text-brand-ink/80 flex items-start gap-2">
@@ -155,8 +155,8 @@ export default React.memo(function HelpTab({
                           </ul>
                         </div>
                       ))}
-                      <div className="bg-brand-gold/10 border border-brand-gold/20 rounded-xl p-3 mt-2">
-                        <p className="text-xs text-brand-ink/80 italic">{ms.parentTip}</p>
+                      <div className="bg-lamp/20 border border-lamp/50 rounded-xl p-3 mt-2">
+                        <p className="text-xs text-brand-ink/80">{ms.parentTip}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -170,7 +170,7 @@ export default React.memo(function HelpTab({
       {/* Parenting Tips */}
       {resourceSubTab === 'tips' && (
         <div className="space-y-3">
-          <p className="text-sm text-brand-sage italic px-1">{t('parentingTips')}</p>
+          <p className="text-sm text-brand-sage px-1">{t('parentingTips')}</p>
           {parentingTips.map((tip) => (
             <div key={tip.id} className="glass-card rounded-2xl p-4">
               <div className="flex items-start gap-3">
@@ -178,7 +178,7 @@ export default React.memo(function HelpTab({
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-medium mb-1">{tip.title}</h4>
                   <p className="text-xs text-brand-ink/70 leading-relaxed">{tip.content}</p>
-                  <span className="inline-block mt-2 text-[10px] text-brand-sage bg-brand-sage/10 px-2 py-0.5 rounded-full">
+                  <span className="inline-block mt-2 text-xs text-brand-sage bg-brand-sage/10 px-2 py-0.5 rounded-full">
                     {tip.category}
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export default React.memo(function HelpTab({
       {/* Resource Links */}
       {resourceSubTab === 'resources' && (
         <div className="space-y-3">
-          <p className="text-sm text-brand-sage italic px-1">{t('usefulLinks')}</p>
+          <p className="text-sm text-brand-sage px-1">{t('usefulLinks')}</p>
           {resourceLinks.map((link, i) => (
             <a
               key={i}
@@ -203,9 +203,9 @@ export default React.memo(function HelpTab({
               <span className="text-xl shrink-0">{link.emoji}</span>
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium">{link.title}</div>
-                <div className="text-[10px] text-brand-sage">{link.source}</div>
+                <div className="text-xs text-brand-sage">{link.source}</div>
               </div>
-              <ExternalLink className="w-4 h-4 text-brand-sage/40 shrink-0" />
+              <ExternalLink className="w-4 h-4 text-brand-sage shrink-0" />
             </a>
           ))}
         </div>
@@ -214,10 +214,10 @@ export default React.memo(function HelpTab({
       {/* Partner & Family Support */}
       {resourceSubTab === 'partner' && (
         <div className="space-y-4">
-          <div className="bg-brand-gold/10 border border-brand-gold/20 rounded-2xl p-4 text-center">
+          <div className="bg-lamp/20 border border-lamp/50 rounded-2xl p-4 text-center">
             <Heart className="w-6 h-6 text-brand-clay mx-auto mb-2" />
             <p className="text-sm font-medium">{t('partnerSupport')}</p>
-            <p className="text-xs text-brand-sage italic mt-1">{t('partnerIntro')}</p>
+            <p className="text-xs text-brand-sage mt-1">{t('partnerIntro')}</p>
           </div>
           {partnerSections.map((section) => (
             <div key={section.id} className="glass-card rounded-2xl overflow-hidden">
@@ -242,7 +242,7 @@ export default React.memo(function HelpTab({
                     className="overflow-hidden"
                   >
                     <div className="px-4 pb-4 space-y-2">
-                      <p className="text-xs text-brand-sage italic mb-3">{section.intro}</p>
+                      <p className="text-xs text-brand-sage mb-3">{section.intro}</p>
                       {section.items.map((item, idx) => (
                         <div key={idx} className="bg-white/40 rounded-xl p-3">
                           <div className="flex items-start gap-2">
@@ -250,7 +250,7 @@ export default React.memo(function HelpTab({
                             <div className="flex-1">
                               <p className="text-sm font-medium">{item.text}</p>
                               {item.detail && (
-                                <p className="text-[11px] text-brand-sage mt-1">{item.detail}</p>
+                                <p className="text-xs text-brand-sage mt-1">{item.detail}</p>
                               )}
                             </div>
                           </div>
@@ -293,13 +293,13 @@ function RedFlagsSection() {
           <AlertTriangle className="w-5 h-5 text-brand-rose shrink-0 mt-0.5" />
           <div>
             <h3 className="text-base font-medium mb-1">When to call your doctor</h3>
-            <p className="text-xs text-brand-ink/70 leading-relaxed italic">{redFlagsIntro}</p>
+            <p className="text-xs text-brand-ink/70 leading-relaxed">{redFlagsIntro}</p>
           </div>
         </div>
       </div>
 
       <div>
-        <p className="text-xs uppercase tracking-wide text-brand-rose font-medium mb-2 px-1">Call now / go to ER</p>
+        <p className="text-xs text-brand-rose font-medium mb-2 px-1">Call now / go to ER</p>
         <div className="space-y-2">
           {urgent.map((f, i) => (
             <motion.div
@@ -322,7 +322,7 @@ function RedFlagsSection() {
       </div>
 
       <div>
-        <p className="text-xs uppercase tracking-wide text-brand-gold font-medium mb-2 px-1">Contact your doctor today</p>
+        <p className="text-xs text-brand-gold font-medium mb-2 px-1">Contact your doctor today</p>
         <div className="space-y-2">
           {today.map((f, i) => (
             <motion.div
@@ -330,7 +330,7 @@ function RedFlagsSection() {
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.04 * i }}
-              className="bg-brand-gold/10 border border-brand-gold/20 rounded-2xl p-4"
+              className="bg-lamp/20 border border-lamp/50 rounded-2xl p-4"
             >
               <div className="flex items-start gap-3">
                 <span className="text-xl shrink-0">{f.emoji}</span>
@@ -356,7 +356,7 @@ function RedFlagsSection() {
         </div>
       </div>
 
-      <p className="text-[11px] text-brand-sage italic text-center pb-2">
+      <p className="text-xs text-brand-sage text-center pb-2">
         When in doubt — call. A doctor would rather hear from you unnecessarily than not at all.
       </p>
     </motion.div>
@@ -380,7 +380,7 @@ function DoctorSaysSection() {
           <Stethoscope className="w-5 h-5 text-brand-sage shrink-0 mt-0.5" />
           <div>
             <h3 className="text-base font-medium mb-1">3am Questions</h3>
-            <p className="text-xs text-brand-ink/70 leading-relaxed italic">{doctorSaysIntro}</p>
+            <p className="text-xs text-brand-ink/70 leading-relaxed">{doctorSaysIntro}</p>
           </div>
         </div>
       </div>
@@ -395,7 +395,7 @@ function DoctorSaysSection() {
               "shrink-0 px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors min-h-[40px] flex items-center gap-1.5",
               category === cat.key
                 ? "bg-brand-sage text-white"
-                : "bg-white/60 dark:bg-white/5 text-brand-ink/70 dark:text-brand-cream/70 border border-brand-sage/20"
+                : "bg-white/60 dark:bg-white/5 text-brand-ink/70 border border-brand-sage/20"
             )}
           >
             <span>{cat.emoji}</span>
@@ -423,9 +423,9 @@ function DoctorSaysSection() {
                   className="w-full p-4 text-left flex items-start justify-between gap-3 min-h-[56px]"
                 >
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-brand-ink dark:text-brand-cream leading-snug">{q.question}</p>
+                    <p className="text-sm font-medium text-brand-ink leading-snug">{q.question}</p>
                     {!isOpen && (
-                      <p className="text-[11px] text-brand-sage italic mt-1 leading-snug">{q.summary}</p>
+                      <p className="text-xs text-brand-sage mt-1 leading-snug">{q.summary}</p>
                     )}
                   </div>
                   {isOpen ? <ChevronUp className="w-4 h-4 text-brand-sage shrink-0 mt-1" /> : <ChevronDown className="w-4 h-4 text-brand-sage shrink-0 mt-1" />}
@@ -438,11 +438,11 @@ function DoctorSaysSection() {
                       exit={{ height: 0, opacity: 0 }}
                       className="px-4 pb-4 space-y-2 overflow-hidden"
                     >
-                      <p className="text-sm text-brand-ink/80 dark:text-brand-cream/80 leading-relaxed">{q.body}</p>
+                      <p className="text-sm text-brand-ink/80 leading-relaxed">{q.body}</p>
                       {q.whenToWorry && (
                         <div className="bg-brand-rose/10 border border-brand-rose/20 rounded-xl p-3 mt-2">
-                          <p className="text-[11px] text-brand-rose font-medium mb-1">When to worry</p>
-                          <p className="text-xs text-brand-ink/80 dark:text-brand-cream/80 leading-relaxed">{q.whenToWorry}</p>
+                          <p className="text-xs text-brand-rose font-medium mb-1">When to worry</p>
+                          <p className="text-xs text-brand-ink/80 leading-relaxed">{q.whenToWorry}</p>
                         </div>
                       )}
                     </motion.div>
@@ -454,7 +454,7 @@ function DoctorSaysSection() {
         </AnimatePresence>
       </div>
 
-      <p className="text-[11px] text-brand-sage italic text-center pb-2">
+      <p className="text-xs text-brand-sage text-center pb-2">
         Every baby, every body is different. When in doubt, your doctor is the answer — not Google.
       </p>
     </motion.div>

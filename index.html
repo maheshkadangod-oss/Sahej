@@ -3,31 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5" />
-    <meta name="theme-color" content="#FDF8F4" />
-    <meta name="description" content="Sahej - A gentle companion for postpartum wellness, helping new mothers navigate emotional health with AI-powered empathy and memory aids." />
+    <meta name="theme-color" content="#EFF3EE" />
+    <meta name="description" content="Sahej keeps new mothers company after birth: talk to Asha at any hour, check in on your mood, track baby care and find helplines in 14 countries." />
     <!-- Social share cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sahej" />
-    <meta property="og:title" content="Sahej — Your gentle postpartum wellness companion" />
-    <meta property="og:description" content="A companion to talk to, mood and wellbeing check-ins, baby care reminders — private by design. Free for every new mother." />
+    <meta property="og:title" content="Sahej: a gentle companion for new mothers" />
+    <meta property="og:description" content="Someone to talk to at 3am, mood check-ins, baby care and helplines in one place." />
     <meta property="og:url" content="https://sahej.vercel.app/" />
     <meta property="og:image" content="https://sahej.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sahej — Your gentle postpartum wellness companion" />
-    <meta name="twitter:description" content="A companion to talk to, mood and wellbeing check-ins, baby care reminders — private by design." />
+    <meta name="twitter:title" content="Sahej: a gentle companion for new mothers" />
+    <meta name="twitter:description" content="Someone to talk to at 3am, mood check-ins, baby care and helplines in one place." />
     <meta name="twitter:image" content="https://sahej.vercel.app/og.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Sahej" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://generativelanguage.googleapis.com" />
     <!-- Manifest is injected by vite-plugin-pwa at build time — do not add a manual link here. -->
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <title>Sahej - Your Postpartum Wellness Companion</title>
+    <title>Sahej: a gentle companion for new mothers</title>
+    <link rel="canonical" href="https://sahej.vercel.app/" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Sahej","url":"https://sahej.vercel.app/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en","description":"A wellness companion for mothers after birth, with an AI companion called Asha, mood check-ins, baby care logs and helplines in 14 countries. Not a medical device.","audience":{"@type":"PeopleAudience","audienceType":"New mothers"}}
+    </script>
+    <script>
+      /* The Welcome screen is already in this page. Hide it for mothers who have signed up and for
+         other addresses, so they never see it flash before the app opens. */
+      try {
+        if (location.pathname !== '/' || localStorage.getItem('sahej_user_profile')) document.documentElement.classList.add('app-loading');
+        if (localStorage.getItem('sahej_dark_mode') === 'true') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <style>.app-loading #root { visibility: hidden; }</style>
   </head>
   <body>
     <div id="root"></div>

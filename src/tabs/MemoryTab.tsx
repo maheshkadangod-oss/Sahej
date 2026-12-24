@@ -82,9 +82,9 @@ export default React.memo(function MemoryTab({
               <Sparkles className="absolute right-0 top-1/2 -translate-y-1/2 text-brand-clay/40 w-4 h-4" />
             </div>
             <button
-              onClick={handleAddWin}
+aria-label="Save this win"               onClick={handleAddWin}
               disabled={!winInput.trim()}
-              className="p-2.5 bg-brand-gold/20 text-brand-clay rounded-full disabled:opacity-40 transition-all press-effect min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+              className="p-2.5 bg-lamp/20 text-brand-clay rounded-full disabled:opacity-40 transition-all press-effect min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -94,7 +94,7 @@ export default React.memo(function MemoryTab({
 
       <div className="space-y-3">
         {filteredMemories.length === 0 ? (
-          <div className="text-center py-12 text-brand-sage italic">
+          <div className="text-center py-12 text-brand-sage">
             {searchQuery ? t('noMatches') : t('noMemories')}
           </div>
         ) : (
@@ -105,7 +105,7 @@ export default React.memo(function MemoryTab({
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm break-words">{m.content}</p>
-                <span className="text-[10px] text-brand-sage">{format(m.timestamp, 'MMM d')}</span>
+                <span className="text-xs text-brand-sage">{format(m.timestamp, 'MMM d')}</span>
               </div>
               <button
                 onClick={() => deleteMemory(m.id)}

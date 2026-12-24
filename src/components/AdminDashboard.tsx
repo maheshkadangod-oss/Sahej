@@ -83,7 +83,7 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-brand-cream dark:bg-brand-ink w-full max-w-md rounded-3xl p-6 max-h-[80vh] overflow-y-auto"
+            className="bg-brand-cream w-full max-w-md rounded-3xl p-6 max-h-[80vh] overflow-y-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
@@ -192,28 +192,28 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
                       <div className="grid grid-cols-3 gap-2">
                         <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-3 text-center">
                           <p className="text-xl font-semibold">{uniques}</p>
-                          <p className="text-[10px] text-brand-sage leading-tight">Unique visitors</p>
+                          <p className="text-xs text-brand-sage leading-tight">Unique visitors</p>
                         </div>
                         <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-3 text-center">
                           <p className="text-xl font-semibold">{sessions}</p>
-                          <p className="text-[10px] text-brand-sage leading-tight">Sessions</p>
+                          <p className="text-xs text-brand-sage leading-tight">Sessions</p>
                         </div>
                         <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-3 text-center">
                           <p className="text-xl font-semibold">{conversion}%</p>
-                          <p className="text-[10px] text-brand-sage leading-tight">Visitor→signup</p>
+                          <p className="text-xs text-brand-sage leading-tight">Visitor→signup</p>
                         </div>
                       </div>
 
                       <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-4">
                         <div className="flex items-center justify-between mb-3">
                           <p className="text-xs font-medium text-brand-ink/80">Last 14 days</p>
-                          <div className="flex items-center gap-3 text-[10px] text-brand-sage">
+                          <div className="flex items-center gap-3 text-xs text-brand-sage">
                             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-brand-clay inline-block" /> Visitors</span>
                             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-brand-rose inline-block" /> Sign-ups</span>
                           </div>
                         </div>
                         {series.length === 0 || maxVal <= 1 && series.every(s => s.visitors === 0 && s.signups === 0) ? (
-                          <p className="text-xs text-brand-sage italic text-center py-6">No visits recorded yet. Data appears as people open the app.</p>
+                          <p className="text-xs text-brand-sage text-center py-6">No visits recorded yet. Data appears as people open the app.</p>
                         ) : (
                           <>
                             <div className="flex items-end gap-[3px] h-28">
@@ -226,7 +226,7 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
                                 </div>
                               ))}
                             </div>
-                            <div className="flex justify-between mt-1.5 text-[8px] text-brand-sage/60">
+                            <div className="flex justify-between mt-1.5 text-xs text-brand-sage">
                               {series.map((s, i) => (
                                 <span key={s.date} className="flex-1 text-center">{i % 2 === 0 ? s.date.slice(8) : ''}</span>
                               ))}
@@ -242,16 +242,16 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
                 {!loading && tab === 'users' && data && (
                   <div className="space-y-2">
                     {data.users.length === 0 ? (
-                      <p className="text-sm text-brand-sage text-center py-4 italic">No registered users yet.</p>
+                      <p className="text-sm text-brand-sage text-center py-4">No registered users yet.</p>
                     ) : (
                       data.users.map((u, i) => (
                         <div key={i} className="bg-white/40 dark:bg-white/5 rounded-2xl p-3">
                           <p className="text-sm font-medium">{u.name || '—'}</p>
                           <p className="text-xs text-brand-sage">{u.email}</p>
                           {u.babyName && (
-                            <p className="text-[11px] text-brand-sage">👶 {u.babyName}{u.babyBirthDate ? ` · born ${u.babyBirthDate}` : ''}</p>
+                            <p className="text-xs text-brand-sage">👶 {u.babyName}{u.babyBirthDate ? ` · born ${u.babyBirthDate}` : ''}</p>
                           )}
-                          <p className="text-[10px] text-brand-sage/60">{format(u.timestamp, 'MMM d, yyyy h:mm a')}</p>
+                          <p className="text-xs text-brand-sage">{format(u.timestamp, 'MMM d, yyyy h:mm a')}</p>
                         </div>
                       ))
                     )}
@@ -262,13 +262,13 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
                 {!loading && tab === 'feedback' && data && (
                   <div className="space-y-2">
                     {data.feedback.length === 0 ? (
-                      <p className="text-sm text-brand-sage text-center py-4 italic">No feedback yet.</p>
+                      <p className="text-sm text-brand-sage text-center py-4">No feedback yet.</p>
                     ) : (
                       data.feedback.map((f) => (
                         <div key={f.id} className="bg-white/40 dark:bg-white/5 rounded-2xl p-3">
                           <p className="text-sm">{f.message}</p>
                           {f.email && <p className="text-xs text-brand-clay mt-1">{f.email}</p>}
-                          <p className="text-[10px] text-brand-sage/60 mt-1">{format(f.timestamp, 'MMM d, yyyy h:mm a')}</p>
+                          <p className="text-xs text-brand-sage mt-1">{format(f.timestamp, 'MMM d, yyyy h:mm a')}</p>
                         </div>
                       ))
                     )}

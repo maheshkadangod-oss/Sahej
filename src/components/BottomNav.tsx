@@ -18,30 +18,26 @@ function NavButton({ active, onClick, icon: Icon, label, badge }: {
       aria-label={label}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        "flex flex-col items-center gap-1 transition-colors min-w-[44px] min-h-[48px] py-1 press-effect relative",
-        active ? "text-brand-clay" : "text-brand-sage opacity-60"
+        "flex flex-1 min-w-0 flex-col items-center gap-0.5 min-h-[52px] press-effect transition-colors",
+        active ? "text-brand-clay" : "text-brand-sage"
       )}
     >
-      <motion.div
-        className="relative"
-        animate={{ scale: active ? 1.15 : 1, y: active ? -1 : 0 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-      >
-        <Icon className="w-5 h-5" />
+      <span className="relative flex items-center justify-center w-13 h-8">
+        {active && (
+          <motion.span
+            layoutId="nav-pill"
+            className="absolute inset-0 rounded-full bg-brand-clay/15"
+            transition={{ type: 'spring', stiffness: 500, damping: 36 }}
+          />
+        )}
+        <Icon className="w-5.5 h-5.5 relative" aria-hidden="true" />
         {badge !== undefined && badge > 0 && (
-          <span className="absolute -top-1.5 -right-2.5 bg-brand-rose text-white text-[7px] font-bold rounded-full min-w-[14px] h-[14px] flex items-center justify-center px-0.5" aria-label={`${badge} items`}>
+          <span className="absolute -top-1 right-0.5 bg-brand-clay text-white text-[11px] font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1" aria-label={`${badge} items`}>
             {badge > 99 ? '99+' : badge}
           </span>
         )}
-      </motion.div>
-      <span className="text-[9px] font-medium">{label}</span>
-      {active && (
-        <motion.div
-          layoutId="nav-dot"
-          className="w-1 h-1 bg-brand-clay rounded-full"
-          transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-        />
-      )}
+      </span>
+      <span className={cn("text-xs", active ? "font-semibold" : "font-medium")}>{label}</span>
     </button>
   );
 }
@@ -49,18 +45,16 @@ function NavButton({ active, onClick, icon: Icon, label, badge }: {
 interface BottomNavProps {
   activeTab: Tab;
   setActiveTab: (tab: Tab) => void;
-  moodsCount: number;
-  memoriesCount: number;
   babyAlertCount?: number;
 }
 
-export default React.memo(function BottomNav({ activeTab, setActiveTab, moodsCount, memoriesCount, babyAlertCount }: BottomNavProps) {
+export default React.memo(function BottomNav({ activeTab, setActiveTab, babyAlertCount }: BottomNavProps) {
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-brand-clay/10 px-3 py-3 flex justify-between items-center z-20 safe-bottom" role="navigation" aria-label="Main navigation">
+    <nav className="lg:hidden fixed bottom-0 inset-x-0 mx-auto max-w-md bg-brand-surface border-t border-brand-ink/10 px-1.5 pt-2 flex z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))]" role="navigation" aria-label="Main navigation">
       <NavButton active={activeTab === 'home'} onClick={() => setActiveTab('home')} icon={Heart} label={t('home')} />
-      <NavButton active={activeTab === 'mood'} onClick={() => setActiveTab('mood')} icon={Calendar} label={t('mood')} badge={moodsCount > 0 ? moodsCount : undefined} />
+      <NavButton active={activeTab === 'mood'} onClick={() => setActiveTab('mood')} icon={Calendar} label={t('mood')} />
       <NavButton active={activeTab === 'baby'} onClick={() => setActiveTab('baby')} icon={Baby} label={t('baby')} badge={babyAlertCount && babyAlertCount > 0 ? babyAlertCount : undefined} />
-      <NavButton active={activeTab === 'memory'} onClick={() => setActiveTab('memory')} icon={Brain} label={t('vault')} badge={memoriesCount > 0 ? memoriesCount : undefined} />
+      <NavButton active={activeTab === 'memory'} onClick={() => setActiveTab('memory')} icon={Brain} label={t('vault')} />
       <NavButton active={activeTab === 'chat'} onClick={() => setActiveTab('chat')} icon={MessageCircle} label={t('asha')} />
       <NavButton active={activeTab === 'help'} onClick={() => setActiveTab('help')} icon={BookOpen} label={t('help')} />
     </nav>

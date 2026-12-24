@@ -1,0 +1,18 @@
+# Sahej
+
+> A wellness companion for mothers after birth. It is a web app that works on any phone or computer. It is not a medical device and does not replace a doctor.
+
+## What it does
+- Asha, an AI companion a mother can talk to at any hour. Google's AI writes the replies.
+- Mood check-ins, and the 10-question Edinburgh Postnatal Depression Scale. It is a screening tool, not a diagnosis.
+- Baby care: feeds, growth and the Indian vaccine schedule.
+- Helplines and emergency numbers in 14 countries.
+
+## Good to know
+- Logs are saved on the phone. The privacy policy lists what is stored on the server and what is sent to Google.
+- No clinician has reviewed the health content.
+- In immediate danger, call the local emergency number. In India that is 112. Tele MANAS, the government mental health line, is 14416.
+
+## Pages
+- [Sahej](https://sahej.vercel.app/)
+- [Privacy policy](https://sahej.vercel.app/privacy)

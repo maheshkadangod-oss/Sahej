@@ -43,7 +43,7 @@ export default function FeedbackForm({ show, onClose, showToast }: FeedbackFormP
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-brand-cream dark:bg-brand-ink w-full max-w-sm rounded-3xl p-6 space-y-4"
+            className="bg-brand-cream w-full max-w-sm rounded-3xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-medium">Share Your Experience</h3>

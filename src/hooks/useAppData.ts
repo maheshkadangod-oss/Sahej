@@ -30,6 +30,9 @@ function getDefaultChecklist(): ChecklistItem[] {
   ];
 }
 
+/** What she typed into the plain-HTML Welcome form before the app took over. */
+const typedEarly = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value ?? '';
+
 export function useAppData() {
   // Core persisted state
   const [moods, setMoods] = usePersistedState<MoodEntry[]>('sahej_moods', []);
@@ -110,11 +113,11 @@ export function useAppData() {
   const [pendingMoodLevel, setPendingMoodLevel] = useState<number | null>(null);
 
   // Welcome form state
-  const [welcomeName, setWelcomeName] = useState('');
-  const [welcomeAddressAs, setWelcomeAddressAs] = useState('');
-  const [welcomeBabyName, setWelcomeBabyName] = useState('');
-  const [welcomeBabyBirth, setWelcomeBabyBirth] = useState('');
-  const [welcomeEmail, setWelcomeEmail] = useState('');
+  const [welcomeName, setWelcomeName] = useState(() => typedEarly('w-name'));
+  const [welcomeAddressAs, setWelcomeAddressAs] = useState(() => typedEarly('w-address'));
+  const [welcomeBabyName, setWelcomeBabyName] = useState(() => typedEarly('w-baby'));
+  const [welcomeBabyBirth, setWelcomeBabyBirth] = useState(() => typedEarly('w-birth'));
+  const [welcomeEmail, setWelcomeEmail] = useState(() => typedEarly('w-email'));
 
   // Local input states
   const [searchQuery, setSearchQuery] = useState('');

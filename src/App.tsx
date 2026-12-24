@@ -292,18 +292,11 @@ function MainApp() {
       {/* Offline banner — slides in from top when network is lost, reassuring copy */}
       <OfflineBanner />
 
-      {/* Ambient blobs — fixed to the viewport so the whole canvas (incl. desktop) has depth */}
-      <div aria-hidden="true" className="fixed top-[-10%] right-[-10%] w-72 h-72 lg:w-[34rem] lg:h-[34rem] bg-brand-rose/15 rounded-full blur-3xl pointer-events-none ambient-blob-1" />
-      <div aria-hidden="true" className="fixed bottom-[-5%] left-[-5%] w-56 h-56 lg:w-[26rem] lg:h-[26rem] bg-brand-sage/10 rounded-full blur-3xl pointer-events-none ambient-blob-2" />
-      <div aria-hidden="true" className="fixed top-[40%] left-[50%] w-40 h-40 bg-brand-gold/8 rounded-full blur-3xl pointer-events-none ambient-blob-1" />
-
       <div className="relative z-10 flex w-full">
         {/* Desktop sidebar navigation */}
         <Sidebar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          moodsCount={data.moods.length}
-          memoriesCount={data.memories.length}
           babyAlertCount={babyCare.overdueCount}
           onOpenSettings={() => data.setShowSettings(true)}
         />
@@ -311,23 +304,22 @@ function MainApp() {
         {/* App column — a centered phone-width column on mobile, fills the space on desktop */}
         <div className="flex flex-col flex-1 min-w-0 w-full max-w-md mx-auto min-h-[100dvh] lg:max-w-none lg:mx-0 lg:h-[100dvh] lg:overflow-hidden">
           {/* Mobile header — on desktop the sidebar carries the brand + settings */}
-          <header className="lg:hidden px-6 pt-8 pb-4 flex justify-between items-start z-10 safe-top">
+          <header className="lg:hidden px-5 pb-3 flex justify-between items-center z-10 pt-[max(1rem,env(safe-area-inset-top))]">
             <div>
-              <h1 className="text-3xl font-semibold text-brand-ink">{t('appName')}</h1>
-              <p className="text-brand-sage text-sm italic">{t('tagline')}</p>
+              <h1 className="text-2xl text-brand-ink">{t('appName')}</h1>
             </div>
             <button
               onClick={() => data.setShowSettings(true)}
-              className="p-3 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors min-w-[52px] min-h-[52px] flex items-center justify-center"
+              className="-mr-3.5 p-3 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors min-w-[52px] min-h-[52px] flex items-center justify-center"
               aria-label={t('settings')}
             >
-              <Settings className="w-6 h-6 text-brand-ink/60" />
+              <Settings className="w-6 h-6 text-brand-ink/75" />
             </button>
           </header>
 
           {/* Main content — sidebar at the left edge, content uses the remaining space generously
               while staying readable (cap stops individual cards from becoming awkwardly large). */}
-          <main id="main-content" ref={data.mainRef} className="flex-1 overflow-y-auto px-6 pb-28 lg:px-12 lg:pt-10 lg:pb-12 z-10 custom-scrollbar">
+          <main id="main-content" ref={data.mainRef} className="flex-1 overflow-y-auto px-5 pb-28 lg:px-12 lg:pt-10 lg:pb-12 z-10 custom-scrollbar">
             <div className="w-full lg:max-w-4xl lg:mx-auto">
               {/* Outside the tab AnimatePresence — mode="wait" supports exactly one child,
                   and the banner manages its own enter/exit animation. */}
@@ -441,8 +433,6 @@ function MainApp() {
       <BottomNav
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        moodsCount={data.moods.length}
-        memoriesCount={data.memories.length}
         babyAlertCount={babyCare.overdueCount}
       />
 

@@ -51,19 +51,19 @@ export default React.memo(function ChatTab({
           <motion.div
             animate={{ scale: [1, 1.04, 1] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-10 h-10 bg-brand-rose/20 rounded-full flex items-center justify-center text-brand-rose"
+            className="w-10 h-10 bg-lamp rounded-full flex items-center justify-center text-night"
           >
             <Sparkles className="w-5 h-5" />
           </motion.div>
           <div>
             <h2 className="text-lg font-medium">{t('ashaDidi')}</h2>
-            <p className="text-[10px] text-brand-sage">{t('ashaSaheli')}</p>
+            <p className="text-xs text-brand-sage">{t('ashaSaheli')}</p>
           </div>
         </div>
         {chatHistory.length > 0 && (
           <button
             onClick={() => { if (window.confirm(t('clearChatConfirm'))) { setChatHistory([]); setChatError(''); } }}
-            className="text-[10px] text-brand-sage/60 hover:text-brand-sage active:text-brand-ink px-3 py-1.5 rounded-full border border-brand-sage/20 min-h-[36px]"
+            className="text-xs text-brand-sage hover:text-brand-sage active:text-brand-ink px-3 py-1.5 rounded-full border border-brand-sage/20 min-h-[36px]"
           >
             {t('clearChat')}
           </button>
@@ -110,7 +110,7 @@ export default React.memo(function ChatTab({
       <div className="flex-1 overflow-y-auto space-y-4 pr-1 custom-scrollbar">
         {chatHistory.length === 0 && (
           <div className="space-y-6">
-            <div className="text-center py-6 text-brand-sage italic text-sm">
+            <div className="text-center py-6 text-brand-sage text-sm">
               "{t('ashaGreeting')}"
             </div>
             <div className="grid grid-cols-1 gap-2">
@@ -118,7 +118,7 @@ export default React.memo(function ChatTab({
                 <button
                   key={i}
                   onClick={() => setInputMessage(prompt)}
-                  className="text-left p-3.5 rounded-2xl bg-white/40 border border-brand-rose/10 text-xs hover:bg-brand-rose/5 active:bg-brand-rose/10 transition-colors min-h-[44px]"
+                  className="text-left p-3.5 rounded-2xl bg-white/40 border border-brand-ink/10 text-sm hover:bg-brand-clay/5 active:bg-brand-clay/10 transition-colors min-h-[44px]"
                 >
                   {prompt}
                 </button>
@@ -144,7 +144,7 @@ export default React.memo(function ChatTab({
                 <Markdown>{msg.parts[0].text}</Markdown>
               </div>
             </div>
-            <span className="text-[9px] text-brand-sage/60 px-2 flex items-center gap-1">
+            <span className="text-xs text-brand-sage px-2 flex items-center gap-1">
               {msg.pending && (
                 <span className="flex items-center gap-0.5 text-brand-clay" aria-label="Queued — will send when online">
                   <Clock className="w-2.5 h-2.5" aria-hidden="true" />
@@ -163,9 +163,9 @@ export default React.memo(function ChatTab({
             className="flex flex-col items-start gap-1"
           >
             <div className="glass-card border border-brand-rose/10 p-4 rounded-3xl rounded-tl-none w-16 flex gap-1 items-center justify-center shadow-sm">
-              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity }} className="w-1.5 h-1.5 bg-brand-rose rounded-full" />
-              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity, delay: 0.18 }} className="w-1.5 h-1.5 bg-brand-rose rounded-full" />
-              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity, delay: 0.36 }} className="w-1.5 h-1.5 bg-brand-rose rounded-full" />
+              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity }} className="w-1.5 h-1.5 bg-brand-clay rounded-full" />
+              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity, delay: 0.18 }} className="w-1.5 h-1.5 bg-brand-clay rounded-full" />
+              <motion.div animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity, delay: 0.36 }} className="w-1.5 h-1.5 bg-brand-clay rounded-full" />
             </div>
           </motion.div>
         )}
@@ -181,7 +181,7 @@ export default React.memo(function ChatTab({
             animate={{ opacity: 1, y: 0 }}
             className="glass-card border border-brand-rose/15 rounded-3xl rounded-tl-none p-4 space-y-3"
           >
-            <p className="text-xs text-brand-sage italic leading-relaxed">{fallbackIntro}</p>
+            <p className="text-xs text-brand-sage leading-relaxed">{fallbackIntro}</p>
             <div className="space-y-2">
               {fallbackOptions.map(opt => (
                 <button
@@ -194,7 +194,7 @@ export default React.memo(function ChatTab({
                     ]);
                     setFallbackModeShown(false);
                   }}
-                  className="w-full text-left px-3 py-2.5 bg-white/60 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-brand-rose/15 rounded-2xl text-xs text-brand-ink dark:text-brand-cream min-h-[44px] press-effect"
+                  className="w-full text-left px-3 py-2.5 bg-white/60 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-brand-rose/15 rounded-2xl text-xs text-brand-ink min-h-[44px] press-effect"
                 >
                   {opt.label}
                 </button>
@@ -207,7 +207,7 @@ export default React.memo(function ChatTab({
 
       <div className="mt-4 relative">
         {!online && (
-          <p className="text-[10px] text-brand-sage/80 mb-2 flex items-center gap-1.5 px-2">
+          <p className="text-xs text-brand-sage mb-2 flex items-center gap-1.5 px-2">
             <WifiOff className="w-3 h-3 shrink-0" aria-hidden="true" />
             Offline — Asha will reply when you&rsquo;re back.
           </p>
@@ -220,7 +220,7 @@ export default React.memo(function ChatTab({
           enterKeyHint="send"
           placeholder={isListening ? 'Listening…' : t('typeHeart')}
           className={cn(
-            "w-full bg-white/80 dark:bg-white/5 border border-brand-rose/20 rounded-full py-4 px-6 focus:outline-none focus:ring-2 focus:ring-brand-rose/30",
+            "w-full bg-white/80 dark:bg-white/5 border border-brand-ink/20 rounded-full py-4 px-6 focus:outline-none focus:ring-2 focus:ring-brand-clay/40",
             isSupported ? 'pr-24' : 'pr-14'
           )}
         />
@@ -231,7 +231,7 @@ export default React.memo(function ChatTab({
               "absolute right-14 top-1/2 -translate-y-1/2 p-2.5 rounded-full transition-all press-effect min-w-[44px] min-h-[44px] flex items-center justify-center",
               isListening
                 ? 'bg-red-500 text-white animate-pulse'
-                : 'bg-brand-rose/10 text-brand-rose hover:bg-brand-rose/20'
+                : 'bg-brand-clay/10 text-brand-clay hover:bg-brand-clay/20'
             )}
             aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
           >
@@ -240,10 +240,11 @@ export default React.memo(function ChatTab({
         )}
         <button
           onClick={handleSendMessage}
+          aria-label="Send"
           disabled={!inputMessage.trim() || isTyping}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 bg-brand-rose text-white rounded-full disabled:opacity-50 transition-all press-effect min-w-[44px] min-h-[44px] flex items-center justify-center"
+          className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 bg-brand-clay text-white rounded-full disabled:opacity-50 transition-all press-effect min-w-[44px] min-h-[44px] flex items-center justify-center"
         >
-          <Send className="w-5 h-5" />
+          <Send className="w-5 h-5" aria-hidden="true" />
         </button>
         {isListening && (
           <span className="sr-only" aria-live="polite">Listening for your voice. Tap again to stop.</span>

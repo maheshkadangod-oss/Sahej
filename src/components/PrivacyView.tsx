@@ -19,7 +19,7 @@ export default function PrivacyView() {
         </div>
         <p className="text-sm text-brand-sage mb-10">Sahej · Updated December 2026</p>
 
-        <div className="space-y-8 text-[15px] leading-relaxed text-brand-ink/85">
+        <div className="space-y-8 text-sm leading-relaxed text-brand-ink/85">
           <section>
             <h2 className="text-xl font-serif font-medium mb-2">The short version</h2>
             <p>
@@ -138,7 +138,7 @@ export default function PrivacyView() {
           </section>
         </div>
 
-        <p className="text-xs text-brand-sage/70 mt-12 pb-8">Sahej · Made with love for every mama</p>
+        <p className="text-xs text-brand-sage mt-12 pb-8">Sahej · Made with love for every mama</p>
       </div>
     </div>
   );

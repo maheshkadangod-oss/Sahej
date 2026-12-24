@@ -100,7 +100,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ type: 'spring', damping: 24 }}
-            className="bg-brand-cream dark:bg-brand-ink w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl sm:m-4 overflow-hidden flex flex-col"
+            className="bg-brand-cream w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl sm:m-4 overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="px-6 pt-6 pb-3 flex items-center justify-between">
@@ -121,7 +121,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
             {stage === 'questions' && (
               <div className="px-6 pb-3">
                 <div className="flex items-center gap-2">
-                  <p className="text-[11px] text-brand-sage whitespace-nowrap">{current + 1} of {epdsQuestions.length}</p>
+                  <p className="text-xs text-brand-sage whitespace-nowrap">{current + 1} of {epdsQuestions.length}</p>
                   <div className="flex-1 h-1.5 bg-brand-clay/10 rounded-full overflow-hidden">
                     <motion.div
                       className="h-full bg-brand-clay rounded-full"
@@ -139,12 +139,12 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
               {stage === 'intro' && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
                   <div className="bg-brand-rose/10 border border-brand-rose/20 rounded-2xl p-4">
-                    <p className="text-sm text-brand-ink/80 leading-relaxed italic">{epdsIntro}</p>
+                    <p className="text-sm text-brand-ink/80 leading-relaxed">{epdsIntro}</p>
                   </div>
                   <div className="space-y-3 text-sm text-brand-ink/80 leading-relaxed">
                     <p>This is the <b>Edinburgh Postnatal Depression Scale</b> — a screening tool used by doctors worldwide.</p>
                     <p>Ten questions. Takes about two minutes.</p>
-                    <p className="text-brand-sage italic">Your answers stay on your phone. Nobody else will see them.</p>
+                    <p className="text-brand-sage">Your answers stay on your phone. Nobody else will see them.</p>
                   </div>
 
                   {history.length > 0 && (
@@ -175,7 +175,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                     transition={{ duration: 0.2 }}
                     className="space-y-4"
                   >
-                    <p className="text-[11px] text-brand-sage italic mt-2">In the past 7 days…</p>
+                    <p className="text-xs text-brand-sage mt-2">In the past 7 days…</p>
                     <h3 className="text-lg leading-relaxed">{q.prompt}</h3>
                     <div className="space-y-2">
                       {q.options.map((opt, i) => {
@@ -187,7 +187,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                             className={`w-full text-left p-4 rounded-2xl border transition-all min-h-[56px] press-effect ${
                               selected
                                 ? 'bg-brand-clay text-white border-brand-clay'
-                                : 'bg-white/50 dark:bg-white/5 border-brand-clay/15 text-brand-ink dark:text-brand-cream hover:bg-white/70 dark:hover:bg-white/10'
+                                : 'bg-white/50 dark:bg-white/5 border-brand-clay/15 text-brand-ink hover:bg-white/70 dark:hover:bg-white/10'
                             }`}
                           >
                             <span className="text-sm leading-snug">{opt.label}</span>
@@ -216,10 +216,10 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                     interpretation.tone === 'urgent'
                       ? 'bg-brand-rose text-white'
                       : interpretation.tone === 'watchful'
-                      ? 'bg-brand-gold/20 dark:bg-brand-gold/10'
+                      ? 'bg-lamp/20 dark:bg-lamp/20'
                       : 'bg-brand-sage/15 dark:bg-brand-sage/10'
                   }`}>
-                    <p className="text-[11px] uppercase tracking-wide opacity-70">Your score</p>
+                    <p className="text-xs opacity-70">Your score</p>
                     <p className="text-5xl font-serif my-2">{result.totalScore}<span className="text-xl opacity-60"> / 30</span></p>
                   </div>
 
@@ -229,7 +229,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                       <div className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-brand-rose shrink-0 mt-0.5" />
                         <div className="flex-1">
-                          <p className="text-sm text-brand-ink/90 dark:text-brand-cream/90 leading-relaxed mb-3">
+                          <p className="text-sm text-brand-ink/90 leading-relaxed mb-3">
                             You shared that thoughts of self-harm have come up. Please reach out to someone who can help today.
                           </p>
                           <button
@@ -246,10 +246,10 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
                   {/* Interpretation */}
                   <div className="bg-white/50 dark:bg-white/5 rounded-2xl p-5">
                     <h3 className="text-lg font-serif mb-2">{interpretation.title}</h3>
-                    <p className="text-sm text-brand-ink/80 dark:text-brand-cream/80 leading-relaxed">{interpretation.body}</p>
+                    <p className="text-sm text-brand-ink/80 leading-relaxed">{interpretation.body}</p>
                   </div>
 
-                  <p className="text-[11px] text-brand-sage italic text-center">
+                  <p className="text-xs text-brand-sage text-center">
                     This is a screening tool, not a diagnosis. Only a doctor can diagnose.
                   </p>
                   <button

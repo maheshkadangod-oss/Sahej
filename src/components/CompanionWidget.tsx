@@ -21,9 +21,9 @@ function CompanionSetup({ setupCompanion }: { setupCompanion: CompanionData['set
   return (
     <section className="glass-card rounded-3xl p-6">
       <h3 className="text-lg font-medium text-center mb-1">{t('companionChoose')}</h3>
-      <p className="text-xs text-brand-sage text-center italic mb-5">{t('companionChooseDesc')}</p>
+      <p className="text-xs text-brand-sage text-center mb-5">{t('companionChooseDesc')}</p>
 
-      <div className="flex justify-center gap-3 mb-5">
+      <div className="flex justify-center gap-1 mb-5">
         {COMPANION_SPECIES.map(s => (
           <motion.button
             key={s.id}
@@ -37,7 +37,7 @@ function CompanionSetup({ setupCompanion }: { setupCompanion: CompanionData['set
             )}
           >
             <span className="text-2xl">{s.emoji}</span>
-            <span className="text-[9px] text-brand-sage">{s.label}</span>
+            <span className="text-xs text-brand-sage">{s.label}</span>
           </motion.button>
         ))}
       </div>
@@ -123,12 +123,12 @@ export default function CompanionWidget(props: CompanionWidgetProps) {
               <>
                 <h3 className="text-lg font-medium truncate">{companion.name}</h3>
                 <button onClick={startEdit} className="p-1 rounded-full hover:bg-black/5 shrink-0">
-                  <PenLine className="w-3.5 h-3.5 text-brand-sage/60" />
+                  <PenLine className="w-3.5 h-3.5 text-brand-sage" />
                 </button>
               </>
             )}
           </div>
-          <p className={cn('text-xs italic', moodColor)}>{currentTitle}</p>
+          <p className={cn('text-xs ', moodColor)}>{currentTitle}</p>
 
           {/* XP progress bar */}
           <div className="mt-2 flex items-center gap-2">
@@ -140,7 +140,7 @@ export default function CompanionWidget(props: CompanionWidgetProps) {
                 transition={{ type: 'spring', stiffness: 100, damping: 20 }}
               />
             </div>
-            <span className="text-[10px] text-brand-sage font-medium shrink-0">Lv.{currentLevel}</span>
+            <span className="text-xs text-brand-sage font-medium shrink-0">Lv.{currentLevel}</span>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function CompanionWidget(props: CompanionWidgetProps) {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white/40 dark:bg-white/5 rounded-2xl p-3"
         >
-          <p className="text-sm text-brand-ink/70 dark:text-brand-cream/70 italic leading-relaxed">
+          <p className="text-sm text-brand-ink/70 leading-relaxed">
             "{currentMessage}"
           </p>
         </motion.div>
