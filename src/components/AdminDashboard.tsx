@@ -83,7 +83,7 @@ export default function AdminDashboard({ show, onClose }: AdminDashboardProps) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-brand-cream w-full max-w-md rounded-3xl p-6 max-h-[80vh] overflow-y-auto"
+            className="bg-brand-cream w-full max-w-md rounded-3xl p-6 max-h-[80svh] overflow-y-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-4">

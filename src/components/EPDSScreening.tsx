@@ -100,7 +100,7 @@ export default function EPDSScreening({ show, onClose, onViewHelplines }: EPDSSc
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ type: 'spring', damping: 24 }}
-            className="bg-brand-cream w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl sm:m-4 overflow-hidden flex flex-col"
+            className="bg-brand-cream w-full max-w-md max-h-[90svh] rounded-t-3xl sm:rounded-3xl sm:m-4 overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="px-6 pt-6 pb-3 flex items-center justify-between">

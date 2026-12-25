@@ -267,7 +267,7 @@ export default function QuickStateActions({ dayOfYear }: QuickStateActionsProps)
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: 'spring', damping: 24 }}
-              className="w-full sm:max-w-md bg-brand-cream rounded-t-3xl sm:rounded-3xl p-6 m-0 sm:m-4 max-h-[85vh] overflow-y-auto"
+              className="w-full sm:max-w-md bg-brand-cream rounded-t-3xl sm:rounded-3xl p-6 m-0 sm:m-4 max-h-[85svh] overflow-y-auto"
             >
               <div className="flex items-start justify-between mb-2">
                 <div>

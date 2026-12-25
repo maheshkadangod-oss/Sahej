@@ -82,7 +82,7 @@ export default function SettingsModal({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="bg-brand-cream w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-6 pb-8 max-h-[85vh] overflow-y-auto custom-scrollbar"
+            className="bg-brand-cream w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-6 pb-8 max-h-[85svh] overflow-y-auto custom-scrollbar"
           >
             <div className="flex justify-between items-center mb-6">
               <h2 id="settings-modal-title" className="text-xl font-medium">{t('settings')}</h2>

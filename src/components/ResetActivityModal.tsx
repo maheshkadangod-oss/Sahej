@@ -47,7 +47,7 @@ export default function ResetActivityModal(props: ResetActivityModalProps) {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-brand-cream w-full max-w-sm rounded-3xl p-6 max-h-[80vh] overflow-y-auto custom-scrollbar relative"
+            className="bg-brand-cream w-full max-w-sm rounded-3xl p-6 max-h-[80svh] overflow-y-auto custom-scrollbar relative"
           >
             {/* Close button */}
             <button
