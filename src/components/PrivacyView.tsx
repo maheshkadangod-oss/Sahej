@@ -115,6 +115,7 @@ export default function PrivacyView() {
               <li>We show no ads.</li>
               <li>We never read your journals, chats, or mood entries, and we never keep them on our servers.</li>
               <li>We never contact the people in your trusted contacts — those exist only on your device for <em>you</em> to reach.</li>
+              <li>Your hospital and doctor numbers are saved only on your device. The hospital search opens Google Maps and the message button opens WhatsApp. What you do there is between you and them, and Sahej can't see it.</li>
             </ul>
           </section>
 

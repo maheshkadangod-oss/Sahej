@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Sparkles, Droplets, Moon, Coffee, Plus, Check, X, AlertCircle,
   Sun, Heart, GlassWater, PenLine, Minus, Phone,
-  RefreshCw, ChevronDown, ChevronUp,
+  RefreshCw, ChevronDown, ChevronUp, Hospital,
 } from 'lucide-react';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import { format } from 'date-fns';
@@ -17,6 +17,7 @@ import CompanionWidget from '../components/CompanionWidget';
 import ReassuranceCard from '../components/ReassuranceCard';
 import SkyPanel from '../components/SkyPanel';
 import MoodFace from '../components/MoodFace';
+import AskSomeone from '../components/AskSomeone';
 import QuickStateActions from '../components/QuickStateActions';
 
 // Stagger child variant — each section fades + slides in sequentially
@@ -90,6 +91,9 @@ export default function HomeTab({
     todayJournal, journalInput, setJournalInput, handleSaveJournal, todayJournalPrompt,
   } = data;
 
+  const lastMood = data.moods.reduce<(typeof data.moods)[number] | null>((a, m) => (!a || m.timestamp > a.timestamp ? m : a), null);
+  const lowToday = !!lastMood && lastMood.level <= 2 && Date.now() - lastMood.timestamp < 12 * 60 * 60 * 1000;
+
   const [dailyCareOpen, setDailyCareOpen] = useState(false);
   const [reflectOpen, setReflectOpen] = useState(false);
 
@@ -155,6 +159,9 @@ export default function HomeTab({
         <p className="text-center text-xs text-brand-sage mt-4">{t('logHeart')}</p>
       </motion.section>
 
+      {/* After a low check-in today, offer a person, not only a reply */}
+      {lowToday && <AskSomeone title="Would it help to have someone with you?" />}
+
       {/* CORE 2: Emergency help, one tap from Home */}
       <motion.button
         variants={sectionVariant}
@@ -164,6 +171,14 @@ export default function HomeTab({
       >
         <Phone className="w-5 h-5" aria-hidden="true" />
         Emergency Helplines
+      </motion.button>
+      <motion.button
+        variants={sectionVariant}
+        onClick={() => { data.setResourceSubTab('mycare'); setActiveTab('help'); }}
+        className="w-full px-6 !mt-3 rounded-full border border-brand-ink/20 text-brand-ink font-medium flex items-center justify-center gap-2.5 min-h-[52px] press-effect"
+      >
+        <Hospital className="w-5 h-5" aria-hidden="true" />
+        My hospital and doctor
       </motion.button>
 
       {/* Daily Reassurance — single rotating card, full-width banner above the dashboard grid */}

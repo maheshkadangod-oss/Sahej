@@ -5,6 +5,7 @@ import { format } from 'date-fns';
 import Markdown from 'react-markdown';
 import { cn } from '../lib/cn';
 import { t } from '../strings';
+import { usePersistedState } from '../hooks/usePersistedState';
 import { useVoiceInput } from '../hooks/useVoiceInput';
 import { useOnline } from '../hooks/useOnline';
 import { fallbackOptions, fallbackIntro } from '../data/fallbackResponses';
@@ -38,7 +39,9 @@ export default React.memo(function ChatTab({
   fallbackModeShown, setFallbackModeShown,
   onViewHelplines,
 }: ChatTabProps) {
+  const [voiceLang, setVoiceLang] = usePersistedState('sahej_voice_lang', 'en-IN');
   const { isListening, isSupported, startListening, stopListening } = useVoiceInput({
+    lang: voiceLang,
     onTranscript: (text) => setInputMessage(text),
   });
   const toggleVoice = () => (isListening ? stopListening() : startListening());
@@ -205,7 +208,17 @@ export default React.memo(function ChatTab({
         <div ref={chatEndRef} />
       </div>
 
-      <div className="mt-4 relative">
+      {isSupported && (
+        <label className="mt-3 flex items-center justify-end gap-2 text-sm text-brand-sage">
+          Speak in
+          <select value={voiceLang} disabled={isListening} onChange={(e) => setVoiceLang(e.target.value)} className="bg-brand-surface border border-brand-ink/20 rounded-full pl-4 pr-3 min-h-[44px] text-brand-ink">
+            <option value="en-IN">English</option>
+            <option value="ml-IN">മലയാളം</option>
+            <option value="hi-IN">हिन्दी</option>
+          </select>
+        </label>
+      )}
+      <div className="mt-2 relative">
         {!online && (
           <p className="text-xs text-brand-sage mb-2 flex items-center gap-1.5 px-2">
             <WifiOff className="w-3 h-3 shrink-0" aria-hidden="true" />

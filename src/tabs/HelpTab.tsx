@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Shield, Phone, ExternalLink, ChevronDown, ChevronUp, Heart, AlertTriangle, Stethoscope } from 'lucide-react';
+import { Shield, Phone, ExternalLink, ChevronDown, ChevronUp, Heart, Stethoscope } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/cn';
 import { t } from '../strings';
 import { helplineData, telHref } from '../data/helplines';
 import { milestones, parentingTips, resourceLinks } from '../data/resources';
 import { partnerSections } from '../data/partnerContent';
-import { redFlags, redFlagsIntro, emergencyRefLines } from '../data/redFlags';
+import MyCare from '../components/MyCare';
+import UrgentCheck from '../components/UrgentCheck';
+import AskSomeone from '../components/AskSomeone';
 import { doctorSays, doctorSaysIntro, doctorSaysCategories } from '../data/doctorSays';
 import type { ResourceSubTab } from '../types';
 
@@ -35,7 +37,8 @@ export default React.memo(function HelpTab({
       <div className="pill-nav">
         {([
           { id: 'helplines' as ResourceSubTab, label: t('helplines') },
-          { id: 'redflags' as ResourceSubTab, label: 'Red Flags' },
+          { id: 'redflags' as ResourceSubTab, label: 'Is this urgent?' },
+          { id: 'mycare' as ResourceSubTab, label: 'My hospital' },
           { id: 'doctorsays' as ResourceSubTab, label: '3am Questions' },
           { id: 'growth' as ResourceSubTab, label: t('babyGrowth') },
           { id: 'tips' as ResourceSubTab, label: t('tips') },
@@ -265,9 +268,17 @@ export default React.memo(function HelpTab({
         </div>
       )}
 
-      {/* Red Flags — "When to call your doctor" */}
+      {/* Her own numbers and people. Kept off the helplines page so nothing sits above those. */}
+      {resourceSubTab === 'mycare' && (
+        <div className="space-y-4">
+          <MyCare />
+          <AskSomeone />
+        </div>
+      )}
+
+      {/* Is this urgent? Warning signs she can tick, with the right numbers */}
       {resourceSubTab === 'redflags' && (
-        <RedFlagsSection />
+        <UrgentCheck onViewHelplines={() => setResourceSubTab('helplines')} />
       )}
 
       {/* Doctor Says — curated postpartum anxieties */}
@@ -277,91 +288,6 @@ export default React.memo(function HelpTab({
     </motion.div>
   );
 });
-
-// ---- Red Flags ----
-function RedFlagsSection() {
-  const urgent = redFlags.filter(f => f.severity === 'now');
-  const today = redFlags.filter(f => f.severity === 'today');
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="space-y-4"
-    >
-      <div className="bg-brand-rose/10 border border-brand-rose/30 rounded-2xl p-5">
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-brand-rose shrink-0 mt-0.5" />
-          <div>
-            <h3 className="text-base font-medium mb-1">When to call your doctor</h3>
-            <p className="text-xs text-brand-ink/70 leading-relaxed">{redFlagsIntro}</p>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p className="text-xs text-brand-rose font-medium mb-2 px-1">Call now / go to ER</p>
-        <div className="space-y-2">
-          {urgent.map((f, i) => (
-            <motion.div
-              key={f.id}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.04 * i }}
-              className="bg-brand-rose/5 border border-brand-rose/20 rounded-2xl p-4"
-            >
-              <div className="flex items-start gap-3">
-                <span className="text-xl shrink-0">{f.emoji}</span>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">{f.title}</p>
-                  <p className="text-xs text-brand-ink/70 leading-relaxed mt-1">{f.detail}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="text-xs text-brand-gold font-medium mb-2 px-1">Contact your doctor today</p>
-        <div className="space-y-2">
-          {today.map((f, i) => (
-            <motion.div
-              key={f.id}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.04 * i }}
-              className="bg-lamp/20 border border-lamp/50 rounded-2xl p-4"
-            >
-              <div className="flex items-start gap-3">
-                <span className="text-xl shrink-0">{f.emoji}</span>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">{f.title}</p>
-                  <p className="text-xs text-brand-ink/70 leading-relaxed mt-1">{f.detail}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      <div className="bg-white/40 dark:bg-white/5 rounded-2xl p-4 border border-brand-clay/15">
-        <p className="text-xs font-medium text-brand-sage mb-2">Quick numbers</p>
-        <div className="space-y-1.5">
-          {emergencyRefLines.map((line, i) => (
-            <div key={i} className="flex items-center justify-between text-xs">
-              <span className="text-brand-ink/80"><b>{line.country}</b> · {line.label}</span>
-              <a href={`tel:${line.number}`} className="text-brand-clay font-medium underline">{line.number}</a>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <p className="text-xs text-brand-sage text-center pb-2">
-        When in doubt — call. A doctor would rather hear from you unnecessarily than not at all.
-      </p>
-    </motion.div>
-  );
-}
 
 // ---- Doctor Says ----
 function DoctorSaysSection() {

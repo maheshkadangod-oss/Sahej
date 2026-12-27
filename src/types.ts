@@ -129,7 +129,7 @@ export interface VaccineRecord {
 }
 
 export type Tab = 'home' | 'mood' | 'memory' | 'chat' | 'help' | 'baby';
-export type ResourceSubTab = 'helplines' | 'growth' | 'tips' | 'resources' | 'partner' | 'redflags' | 'doctorsays';
+export type ResourceSubTab = 'helplines' | 'growth' | 'tips' | 'resources' | 'partner' | 'redflags' | 'doctorsays' | 'mycare';
 
 // Nutrition
 export interface NutritionProfile {

@@ -13,11 +13,6 @@ export interface RedFlag {
   severity: 'now' | 'today'; // "now" = call doctor / ER, "today" = contact within 24h
 }
 
-export const redFlagsIntro =
-  "Postpartum has real medical emergencies that aren't always talked about. " +
-  "If you experience any of the following, please don't wait. " +
-  "Your doctor, midwife, or a nurse line will help you — no question is too small.";
-
 export const redFlags: RedFlag[] = [
   {
     id: 'bleeding',
@@ -55,9 +50,17 @@ export const redFlags: RedFlag[] = [
     severity: 'now',
   },
   {
+    // From the NHS list of signs that need an ambulance or A&E for a young baby (checked 27 December 2026).
+    id: 'babyurgent',
+    emoji: '🚨',
+    title: 'Baby hard to wake, or struggling to breathe',
+    detail: "Your baby is difficult to wake, breathing very fast or grunting, looks blue, grey or very pale, is having a fit, has had no wet nappy for 12 hours, or is under 3 months with a temperature of 38°C or more.",
+    severity: 'now',
+  },
+  {
     id: 'fever',
     emoji: '⚠️',
-    title: 'Fever above 38°C / 100.4°F',
+    title: 'You have a fever above 38°C / 100.4°F',
     detail: "Fever in the first 6 weeks postpartum can indicate an infection — of the uterus, a C-section wound, mastitis in the breast, or a UTI. Get evaluated.",
     severity: 'today',
   },
@@ -86,15 +89,7 @@ export const redFlags: RedFlag[] = [
     id: 'notfeeding',
     emoji: '⚠️',
     title: 'Baby not feeding / wet nappies dropping',
-    detail: "If baby is refusing feeds, fewer than 6 wet nappies in 24 hours (after day 5), or unusually sleepy and hard to wake, contact your paediatrician or midwife today.",
+    detail: "If baby is refusing feeds, or has fewer than 6 wet nappies in 24 hours (after day 5), contact your paediatrician or midwife today.",
     severity: 'today',
   },
-];
-
-// Helplines for reference (shown at bottom of red flags screen)
-export const emergencyRefLines = [
-  { country: 'India', label: 'Ambulance', number: '108' },
-  { country: 'India', label: 'iCall mental health', number: '9152987821' },
-  { country: 'US', label: 'Emergency', number: '911' },
-  { country: 'UK', label: 'NHS non-emergency', number: '111' },
 ];

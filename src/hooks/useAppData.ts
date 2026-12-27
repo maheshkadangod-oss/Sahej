@@ -570,7 +570,7 @@ export function useAppData() {
       }
       // Include nutrition, mood insights, and companion data from localStorage
       const nutritionData: Record<string, unknown> = {};
-      for (const nKey of ['sahej_nutrition_profile', 'sahej_meal_suggestions', 'sahej_mood_insights', 'sahej_companion', 'sahej_trusted_contacts', 'sahej_companion_xp_snap']) {
+      for (const nKey of ['sahej_nutrition_profile', 'sahej_meal_suggestions', 'sahej_mood_insights', 'sahej_companion', 'sahej_trusted_contacts', 'sahej_care_contacts', 'sahej_companion_xp_snap']) {
         try { const v = localStorage.getItem(nKey); if (v) nutritionData[nKey] = JSON.parse(v); } catch { /* skip */ }
       }
       const data = {
@@ -638,7 +638,7 @@ export function useAppData() {
           if (data[gKey]) localStorage.setItem(gKey, JSON.stringify(data[gKey]));
         }
         // Restore nutrition, mood insights, and companion data
-        for (const nKey of ['sahej_nutrition_profile', 'sahej_meal_suggestions', 'sahej_mood_insights', 'sahej_companion', 'sahej_trusted_contacts', 'sahej_companion_xp_snap']) {
+        for (const nKey of ['sahej_nutrition_profile', 'sahej_meal_suggestions', 'sahej_mood_insights', 'sahej_companion', 'sahej_trusted_contacts', 'sahej_care_contacts', 'sahej_companion_xp_snap']) {
           if (data[nKey]) localStorage.setItem(nKey, JSON.stringify(data[nKey]));
         }
         // Restore checklist date if present
